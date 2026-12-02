@@ -3,250 +3,723 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chase Builds</title>
-<meta name="description" content="Practical software for small businesses: data cleanup, websites, dashboards, booking APIs, automations, security checkups and private local AI.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://chasebuilds.github.io/">
-<meta property="og:title" content="Chase Builds: data tools, 3D web and real estate tools">
-<meta property="og:description" content="55 projects, 51 with a live demo you can try in your browser. Websites, spreadsheet cleanup, PDF to Excel, dashboards and more for small businesses.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self' https://chasebuilds.github.io; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://chasebuilds.github.io/">
+<title>Chase Caicedo | Data analysis and automation</title>
+<meta name="description" content="Chase Caicedo builds tested data tools in Python, SQL and Excel. Case studies with real data, measured results and live demos.">
+<meta property="og:title" content="Chase Caicedo | Data analysis and automation">
+<meta property="og:description" content="Messy data in, numbers you can trust out. Case studies, live demos, every result measured.">
 <meta property="og:image" content="https://chasebuilds.github.io/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#1c1a2b; --ink2:#4a4760; --ink3:#7a7690;
+  --glass:rgba(255,255,255,.46); --glass2:rgba(255,255,255,.62); --edge:rgba(255,255,255,.7);
+  --coral:#ff6a4d; --teal:#0fa89a; --amber:#e8a317; --violet:#7c5cff; --blue:#3b82f6;
+  --r:26px; --f-ui:"Onest",system-ui,sans-serif; --f-mono:"Geist Mono",ui-monospace,monospace;
+  --shadow:0 20px 60px -24px rgba(60,30,90,.35), 0 2px 0 rgba(255,255,255,.6) inset;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-ui);color:var(--ink);background:#f6e9e1;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+::selection{background:var(--coral);color:#fff}
+
+/* painted backdrop */
+.paint{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#fbe9dc 0%,#f3dff0 45%,#dfe6fb 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.b1{width:46vw;height:46vw;background:#ffb08f;left:-10vw;top:-12vw;animation:drift1 26s ease-in-out infinite}
+.b2{width:40vw;height:40vw;background:#c9b5ff;right:-8vw;top:10vh;animation:drift2 32s ease-in-out infinite}
+.b3{width:38vw;height:38vw;background:#9fe3d6;left:20vw;bottom:-14vw;animation:drift3 30s ease-in-out infinite}
+.b4{width:22vw;height:22vw;background:#ffd36e;right:22vw;bottom:8vh;opacity:.5;animation:drift1 22s ease-in-out infinite reverse}
+@keyframes drift1{50%{transform:translate(8vw,6vh) scale(1.1)}}
+@keyframes drift2{50%{transform:translate(-10vw,10vh) scale(.92)}}
+@keyframes drift3{50%{transform:translate(6vw,-8vh) scale(1.08)}}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow)}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+section{padding:56px 0;scroll-margin-top:60px}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:999px;width:max-content;max-width:94vw}
+nav .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;margin-right:8px}
+nav .logo i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;letter-spacing:.5px}
+nav a.l{font-size:13.5px;text-decoration:none;color:var(--ink2);padding:8px 12px;border-radius:999px;transition:.2s}
+nav a.l:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+nav a.cta{background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:13.5px;text-decoration:none;font-weight:600}
+nav .prog{position:absolute;left:18px;right:18px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--coral),var(--violet),var(--teal));transform-origin:left;transform:scaleX(0)}
+@media (max-width:720px){nav a.l{display:none}}
+
+/* hero */
+.hero{padding-top:120px;min-height:100vh;display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center}
+@media (max-width:960px){.hero{grid-template-columns:1fr;padding-top:110px}}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid var(--edge)}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(15,168,154,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(15,168,154,0)}100%{box-shadow:0 0 0 0 rgba(15,168,154,0)}}
+h1{font-size:clamp(40px,6vw,74px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:18px 0 18px}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.4em) rotate(2deg);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+h1 .grad{background:linear-gradient(90deg,var(--coral),var(--violet) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards,sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:520px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s;border:1px solid var(--edge)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.light{background:rgba(255,255,255,.6)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(40,20,60,.4)}
+.btn svg{width:16px;height:16px}
+
+/* cleaner demo */
+.demo{padding:18px;position:relative}
+.demo-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff8a7a}.dots i:nth-child(2){background:#ffd36e}.dots i:nth-child(3){background:#7fd8a8}
+.fname{font-family:var(--f-mono);font-size:12px;color:var(--ink2)}
+.phase{font-family:var(--f-mono);font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(255,106,77,.14);color:#c2412a;transition:.3s}
+.phase.ok{background:rgba(15,168,154,.15);color:#0b7d72}
+.sheet{width:100%;border-collapse:separate;border-spacing:0;font-family:var(--f-mono);font-size:12.5px;background:rgba(255,255,255,.55);border-radius:14px;overflow:hidden}
+.sheet th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:9px 10px;background:rgba(255,255,255,.6);border-bottom:1px solid rgba(0,0,0,.06)}
+.sheet td{padding:0 10px;height:36px;border-bottom:1px solid rgba(0,0,0,.05);white-space:nowrap;transition:background .4s, color .4s}
+.sheet tr{transition:opacity .5s, transform .5s}
+.sheet tr.gone{opacity:0;transform:translateX(30px)}
+.sheet td span{display:inline-block}
+.sheet td.scan{background:rgba(124,92,255,.12)}
+.sheet td.fixed{color:#0b7d72;background:rgba(15,168,154,.10)}
+.sheet td.flag{color:#a86d00;background:rgba(232,163,23,.16)}
+.sheet td.dup{color:#c2412a;background:rgba(255,106,77,.12);text-decoration:line-through}
+.sheet .rn{color:var(--ink3);width:28px}
+.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.demo-bottom{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:12px}
+@media (max-width:560px){.demo-bottom{grid-template-columns:1fr}.sheet td:nth-child(4),.sheet th:nth-child(4){display:none}.sheet{font-size:10.5px}.sheet td,.sheet th{padding-left:6px;padding-right:6px}.demo{padding:12px}.stat b{font-size:26px}}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctr{background:rgba(255,255,255,.55);border-radius:12px;padding:8px 10px}
+.ctr b{display:block;font-family:var(--f-mono);font-size:20px;font-weight:600}
+.ctr small{font-size:11px;color:var(--ink3)}
+.audit{background:#1c1a2b;color:#d9d6ea;border-radius:12px;padding:10px 12px;font-family:var(--f-mono);font-size:11.5px;height:112px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+.audit div{animation:logIn .35s ease}
+.audit .t{color:#7fd8a8}.audit .f{color:#ffd36e}.audit .d{color:#ff8a7a}
+@keyframes logIn{from{opacity:0;transform:translateY(6px)}}
+.demo-note{font-size:11.5px;color:var(--ink3);margin-top:10px;text-align:right}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:22px}
+.stat b{font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink2);font-size:14px}
+
+/* section heads */
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+.sh h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em;line-height:1.05;font-weight:800}
+.sh p{color:var(--ink2);max-width:460px}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:8px;display:block}
+
+/* case studies */
+.case{padding:clamp(20px,3vw,36px);margin-bottom:22px;display:grid;grid-template-columns:.9fr 1.1fr;gap:32px}
+@media (max-width:900px){.case{grid-template-columns:1fr}}
+.case h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;line-height:1.1;margin:6px 0 12px}
+.case p{color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tag{font-family:var(--f-mono);font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid var(--edge)}
+.qa{margin-top:16px;display:grid;gap:10px}
+.qa div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.5);font-size:14.5px}
+.qa b{display:block;font-size:11px;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.links a{font-size:14px;font-weight:600;text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid var(--edge);transition:.2s}
+.links a:hover{background:#fff;transform:translateY(-1px)}
+.panel{background:rgba(255,255,255,.5);border-radius:20px;padding:18px;border:1px solid var(--edge)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid line{stroke:rgba(28,26,43,.08)}
+.chart text{font-family:var(--f-mono);font-size:11px;fill:var(--ink3)}
+.chart .ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart .end{font-family:var(--f-ui);font-weight:700;font-size:13px}
+.tip{position:absolute;pointer-events:none;background:#1c1a2b;color:#fff;font-family:var(--f-mono);font-size:11.5px;padding:8px 10px;border-radius:10px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:560px){.minis{grid-template-columns:1fr}}
+.mini{background:rgba(255,255,255,.55);border-radius:14px;padding:12px}
+.mini h4{font-size:12.5px;font-weight:600;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:62px 1fr 38px;align-items:center;gap:6px;font-size:11.5px;margin:5px 0;font-family:var(--f-mono)}
+.bar .tr{height:8px;border-radius:6px;background:rgba(28,26,43,.07);overflow:hidden}
+.bar .fl{height:100%;border-radius:6px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar .v{text-align:right;color:var(--ink2)}
+
+/* pipeline */
+.pipe{position:relative}
+.toggle{display:inline-flex;background:rgba(255,255,255,.6);border-radius:999px;padding:4px;border:1px solid var(--edge);margin-bottom:14px}
+.toggle button{border:0;background:none;font:600 13px var(--f-ui);padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink2);transition:.25s}
+.toggle button.on{background:var(--ink);color:#fff}
+.flow{display:grid;grid-template-columns:1fr 34px 1.1fr 34px 1fr;align-items:center;gap:6px}
+@media (max-width:560px){.flow{grid-template-columns:1fr;}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+.col{display:grid;gap:7px}
+.file{font-family:var(--f-mono);font-size:11.5px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.75);border:1px solid var(--edge);display:flex;justify-content:space-between;gap:6px;opacity:0;transform:translateX(-14px);transition:.45s}
+.file.in{opacity:1;transform:none}
+.file em{font-style:normal;color:var(--ink3)}
+.arrow{height:2px;background:linear-gradient(90deg,transparent,var(--ink3),transparent);position:relative;overflow:hidden}
+.arrow::after{content:"";position:absolute;top:-2px;left:-30%;width:30%;height:6px;border-radius:4px;background:var(--coral);animation:pulse 1.4s linear infinite}
+@keyframes pulse{to{left:100%}}
+.gate{background:#1c1a2b;color:#e6e3f3;border-radius:16px;padding:12px 14px;font-family:var(--f-mono);font-size:12px}
+.gate h5{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a9a4c6;margin-bottom:8px;font-weight:500}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:4px 0;opacity:.35;transition:.3s}
+.chk.done{opacity:1}
+.chk i{font-style:normal;width:16px;flex:none}
+.chk.pass i{color:#7fd8a8}.chk.fail i{color:#ff8a7a}
+.out{font-family:var(--f-mono);font-size:11.5px;padding:10px;border-radius:10px;background:rgba(15,168,154,.12);border:1px solid rgba(15,168,154,.3);opacity:0;transform:scale(.9);transition:.4s}
+.out.in{opacity:1;transform:none}
+.out.bad{background:rgba(255,106,77,.12);border-color:rgba(255,106,77,.35)}
+.term{margin-top:12px;background:#1c1a2b;color:#ffb3a5;border-radius:14px;padding:12px 14px;font-family:var(--f-mono);font-size:11.5px;white-space:pre-wrap;min-height:96px;display:none}
+.term.show{display:block}
+.caret{display:inline-block;width:7px;height:13px;background:#ffb3a5;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.score{background:rgba(255,255,255,.55);border-radius:14px;padding:12px}
+.score b{font-size:22px;font-weight:800;letter-spacing:-.02em;display:block}
+.score small{font-size:12px;color:var(--ink2)}
+
+/* avm */
+.vs{display:grid;gap:14px}
+.vsrow h4{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+.vsrow h4 span{font-family:var(--f-mono);color:var(--ink3);font-weight:400;font-size:11.5px}
+.vbar{display:grid;grid-template-columns:120px 1fr 56px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.vbar .tr{height:14px;border-radius:8px;background:rgba(28,26,43,.07);overflow:hidden}
+.vbar .fl{height:100%;width:0;border-radius:8px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.vbar b{font-family:var(--f-mono);text-align:right}
+.est{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;margin-top:8px}
+.ring{width:110px;height:110px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:800}
+.ring small{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:10px;color:var(--ink3);font-family:var(--f-mono)}
+.range{position:relative;height:56px}
+.range .track{position:absolute;left:0;right:0;top:24px;height:8px;border-radius:6px;background:rgba(28,26,43,.08)}
+.range .band{position:absolute;top:24px;height:8px;border-radius:6px;background:linear-gradient(90deg,var(--violet),var(--teal));left:30%;width:0;transition:width 1.2s .3s cubic-bezier(.2,.8,.2,1)}
+.range .pin{position:absolute;top:10px;width:3px;height:36px;border-radius:2px;background:var(--ink);left:0;transition:left 1.4s .5s cubic-bezier(.2,.8,.2,1)}
+.range .lbl{position:absolute;top:40px;font-family:var(--f-mono);font-size:11px;color:var(--ink3);transform:translateX(-50%)}
+.range .big{position:absolute;top:-14px;font-weight:800;font-size:15px;transform:translateX(-50%);transition:left 1.4s .5s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+
+/* toolbox */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:960px){.tools{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.tools{grid-template-columns:1fr}}
+.tool{display:block;text-decoration:none;padding:10px;border-radius:22px;transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.tool img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;display:block;background:#fff}
+.tool h4{font-size:15px;margin:10px 4px 2px}
+.tool p{font-size:13px;color:var(--ink2);margin:0 4px 6px}
+
+/* craft */
+.craft{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:760px){.craft{grid-template-columns:1fr}}
+.piece{padding:10px;overflow:hidden}
+.stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111}
+.stage img,.stage iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.stage img{transition:transform 6s ease}
+.piece:hover .stage img{transform:scale(1.08)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:999px;padding:12px 18px;font:600 14px var(--f-ui);cursor:pointer;display:flex;gap:8px;align-items:center;transition:.2s}
+.play:hover{background:#fff;transform:translate(-50%,-50%) scale(1.05)}
+.piece h4{margin:10px 6px 2px;font-size:16px}
+.piece p{margin:0 6px 6px;color:var(--ink2);font-size:13.5px}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:860px){.how{grid-template-columns:repeat(2,1fr)}}
+.how div{padding:20px}
+.how b{font-family:var(--f-mono);font-size:12px;color:var(--coral)}
+.how h4{font-size:17px;margin:6px 0 6px}
+.how p{font-size:14px;color:var(--ink2)}
+
+/* hire */
+.hire{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.hire{grid-template-columns:1fr}}
+.hire > div{padding:28px}
+.hire h3{font-size:26px;letter-spacing:-.02em;margin:6px 0 10px}
+.hire p{color:var(--ink2);margin-bottom:16px}
+.hire ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-size:14.5px}
+.hire li::before{content:"→ ";color:var(--coral);font-weight:700}
+footer{padding:40px 0 60px;text-align:center;color:var(--ink3);font-size:13px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-<div class="room" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas class="room-fx" aria-hidden="true"></canvas>
+<div class="paint" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div></div>
 
-<div class="app">
-  <header class="bar glass">
-    <a class="brand" href="#top"><b>CB</b><span>Chase Builds</span></a>
-    <nav aria-label="Sections">
-      <a href="#tools">Work</a>
-      <a href="#how">How I work</a>
-      <a href="#services">Services</a>
-      <a href="#local">Local</a>
-    </nav>
+<nav class="glass" aria-label="Main">
+  <a class="logo" href="#top"><i>CC</i>Chase Caicedo</a>
+  <a class="l" href="#work">Case studies</a>
+  <a class="l" href="#tools">Tools</a>
+  <a class="l" href="#craft">Craft</a>
+  <a class="cta" href="#hire">Hire me</a>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="eyebrow"><b></b>Open to junior data analyst roles and freelance work</span>
+      <h1 id="h1"><span class="w">Messy</span> <span class="w">data</span> <span class="w">in.</span><br><span class="w grad">Numbers you</span> <span class="w grad">can trust</span> <span class="w grad">out.</span></h1>
+      <p class="lede rv">I'm Chase Caicedo, an Information Technology Management student at the University of Pikeville. I build data tools in Python, SQL and Excel that log every change, flag what they aren't sure about, and get measured against known answers.</p>
+      <div class="btns rv">
+        <a class="btn dark" href="#work">See the case studies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn light" href="https://github.com/chasebuilds" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn light" href="#hire">Hire me</a>
+      </div>
+    </div>
+
+    <div class="glass demo rv" aria-label="Animated demo: a messy spreadsheet being cleaned with an audit log">
+      <div class="demo-top">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="fname">vendors_export_FINAL(2).xlsx</span>
+        <span class="phase" id="phase">messy</span>
+      </div>
+      <table class="sheet" id="sheet">
+        <thead><tr><th class="rn">#</th><th>Vendor</th><th>Date</th><th>Phone</th><th>Amount</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="demo-bottom">
+        <div class="counters">
+          <div class="ctr"><b id="cIn">0</b><small>rows in</small></div>
+          <div class="ctr"><b id="cOut">0</b><small>rows out</small></div>
+          <div class="ctr"><b id="cFix">0</b><small>cells fixed</small></div>
+          <div class="ctr"><b id="cFlag">0</b><small>sent to review</small></div>
+        </div>
+        <div class="audit" id="audit" aria-live="off"></div>
+      </div>
+      <div class="demo-note">Demo data. The real tool: <a href="https://chasebuilds.github.io/excel-cleaner-pro/" target="_blank" rel="noopener">excel-cleaner-pro</a></div>
+    </div>
   </header>
 
-  <main id="top" class="main">
-    <section class="stage glass hero">
-      <h1>Chase Builds</h1>
-      <p class="lead">Practical software for small businesses: clean data, fast websites, dashboards, booking systems, automations and security checkups.</p>
-      <p class="second">Every project is tested on each push, and many have a live demo you can click. The data tools are scored against generated test data where the right answer is known, and anything uncertain goes to a review sheet instead of a guess.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://github.com/chasebuilds">See the code</a>
-        <a class="btn" href="https://www.upwork.com/freelancers/~0107f20574d26eac0e">Hire on Upwork</a>
-        <a class="btn" href="https://calendly.com/chasebuilds-ky/30min" target="_blank" rel="noopener">Book a free call</a>
+  <section style="padding-top:10px">
+    <div class="stats">
+<!-- facts:stats:start -->
+      <div class="glass stat rv"><b data-count="876" data-suffix=" / 876">0</b><span>report KPIs matching known truth, across 12 test weeks</span></div>
+      <div class="glass stat rv"><b data-count="6.0" data-dec="1" data-suffix="%">0</b><span>median error valuing 718 real home sales the model never saw</span></div>
+      <div class="glass stat rv"><b data-count="31">0</b><span>Kentucky counties analyzed from 41 raw Census files</span></div>
+      <div class="glass stat rv"><b data-count="60">0</b><span>original public projects on GitHub</span></div>
+<!-- facts:stats:end -->
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="work">
+    <div class="sh rv">
+      <div><span class="kicker">Case studies</span><h2>Three projects, start to finish.</h2></div>
+      <p>For each one: the question, the data, what I found, and how I checked it. Every number on this page comes from a run you can repeat yourself.</p>
+    </div>
+
+    <!-- 1 county -->
+    <article class="glass case rv">
+      <div>
+        <span class="kicker">01 · Analysis on real public data</span>
+        <h3>Small businesses in Eastern Kentucky lost jobs while the state and the country grew</h3>
+        <p>How do small-business conditions in the 31 counties around Pikeville compare with Kentucky and the US? I built a pipeline that downloads 41 Census Bureau files (about 380 MB), checksums them, cuts them down to the region and rebuilds every chart and the written report with one command.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Census CBP + ACS</span><span class="tag">30 tests</span><span class="tag">reproducible</span></div>
+        <div class="qa">
+          <div><b>Finding</b>Payroll jobs in the region fell 6.7% from 2012 to 2023, while Kentucky grew 15.3% and the US grew 20.6%.</div>
+          <div><b>Hard part</b>The Census withholds employment for up to 48% of early county-sector cells. I treat withheld values as missing, never zero, and only report a regional total when all 31 counties have a value.</div>
+        </div>
+        <div class="links"><a href="https://chasebuilds.github.io/small-business-county-study/" target="_blank" rel="noopener">Read the report ↗</a><a href="https://github.com/chasebuilds/small-business-county-study" target="_blank" rel="noopener">Code ↗</a></div>
       </div>
-    </section>
+      <div>
+        <div class="panel" style="position:relative">
+          <div class="legend"><span><i style="background:var(--coral)"></i>Eastern KY (31 counties)</span><span><i style="background:var(--violet)"></i>Kentucky</span><span><i style="background:var(--teal)"></i>United States</span></div>
+          <svg class="chart" id="empChart" viewBox="0 0 640 320" role="img" aria-label="Payroll employment indexed to 2012 equals 100. Eastern Kentucky ends at 93.3, Kentucky at 115.3, the US at 120.6."></svg>
+          <div class="tip" id="tip"></div>
+          <div style="font-size:12px;color:var(--ink3);margin-top:4px">Payroll employment, 2012 = 100. Source: Census County Business Patterns 2012 to 2023. Hover the chart for each year.</div>
+        </div>
+        <div class="minis">
+          <div class="mini"><h4>Businesses per 1,000 people</h4>
+            <div class="bar"><span>E. KY</span><div class="tr"><div class="fl" data-w="66.9" style="background:var(--coral)"></div></div><span class="v">16.6</span></div>
+            <div class="bar"><span>KY</span><div class="tr"><div class="fl" data-w="83.5" style="background:var(--violet)"></div></div><span class="v">20.7</span></div>
+            <div class="bar"><span>US</span><div class="tr"><div class="fl" data-w="100" style="background:var(--teal)"></div></div><span class="v">24.8</span></div>
+          </div>
+          <div class="mini"><h4>Households with broadband</h4>
+            <div class="bar"><span>E. KY</span><div class="tr"><div class="fl" data-w="85.3" style="background:var(--coral)"></div></div><span class="v">85.3%</span></div>
+            <div class="bar"><span>KY</span><div class="tr"><div class="fl" data-w="88.6" style="background:var(--violet)"></div></div><span class="v">88.6%</span></div>
+            <div class="bar"><span>US</span><div class="tr"><div class="fl" data-w="91" style="background:var(--teal)"></div></div><span class="v">91.0%</span></div>
+          </div>
+          <div class="mini"><h4>Median household income</h4>
+            <div class="bar"><span>E. KY*</span><div class="tr"><div class="fl" data-w="52.2" style="background:var(--coral)"></div></div><span class="v">$42k</span></div>
+            <div class="bar"><span>KY</span><div class="tr"><div class="fl" data-w="78.9" style="background:var(--violet)"></div></div><span class="v">$64k</span></div>
+            <div class="bar"><span>US</span><div class="tr"><div class="fl" data-w="100" style="background:var(--teal)"></div></div><span class="v">$81k</span></div>
+            <div style="font-size:10.5px;color:var(--ink3);margin-top:4px">*middle county of the 31</div>
+          </div>
+        </div>
+      </div>
+    </article>
 
-    <section class="stage glass work" id="tools">
-      <h2>Work</h2>
-      <p class="sub">9 notebooks, one per kind of job. Open one and flip through the projects: a screenshot, what it does, the measured result, and links to the demo and the code.</p>
-      <div class="shelf-host" id="shelf"></div>
-      <script type="application/json" id="shelf-data">{"notebooks":[{"id":"data","title":"Data cleanup and PDFs","subtitle":"16 projects","cover":{"color":"#8eb2e6","pattern":"grid"},"pages":[{"title":"pdf-to-excel","text":"Invoice PDFs to one Excel workbook, with a confidence score on every field.","image":{"src":"img/pdf-to-excel-sm.webp","alt":"pdf-to-excel screenshot","width":720,"height":450},"note":"3,600 of 3,600 fields correct on 400 invoices in 10 layouts.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/pdf-to-excel/"},{"label":"Repo","href":"https://github.com/chasebuilds/pdf-to-excel"}]},{"title":"excel-cleaner-pro","text":"Cleans messy CSV and Excel files and logs every change on an audit sheet.","image":{"src":"img/excel-cleaner-pro-sm.webp","alt":"excel-cleaner-pro screenshot","width":720,"height":450},"note":"5,615 of 5,627 fixable errors fixed, 611 of 611 unsafe values flagged.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/excel-cleaner-pro/"},{"label":"Repo","href":"https://github.com/chasebuilds/excel-cleaner-pro"}]},{"title":"data-merger","text":"Merges customer lists with different columns into one record per customer.","image":{"src":"img/data-merger-sm.webp","alt":"data-merger screenshot","width":720,"height":450},"note":"28,512 rows from 5 files with 0 false merges.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/data-merger/"},{"label":"Repo","href":"https://github.com/chasebuilds/data-merger"}]},{"title":"small-business-county-study","text":"Small-business conditions in 31 Eastern Kentucky counties from free Census files, with charts and a written report rebuilt from one command.","image":{"src":"img/small-business-county-study-sm.webp","alt":"small-business-county-study screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/small-business-county-study/"},{"label":"Repo","href":"https://github.com/chasebuilds/small-business-county-study"}]},{"title":"pdf-table-extractor","text":"Tables from digital PDFs to clean Excel and CSV, stitched across pages, with a totals check on every table.","image":{"src":"img/pdf-table-extractor-sm.webp","alt":"pdf-table-extractor screenshot","width":720,"height":450},"note":"38,528 of 38,968 cells exact, 240 of 240 tables found.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/pdf-table-extractor/"},{"label":"Repo","href":"https://github.com/chasebuilds/pdf-table-extractor"}]},{"title":"address-normalizer","text":"Messy US mailing addresses to standardized, split fields, with duplicates grouped.","image":{"src":"img/address-normalizer-sm.webp","alt":"address-normalizer screenshot","width":720,"height":450},"note":"99.5% of cleaned rows fully right, 100% duplicate precision.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/address-normalizer/"},{"label":"Repo","href":"https://github.com/chasebuilds/address-normalizer"}]},{"title":"data-quality-checks","text":"Declarative checks for CSV, Excel and Parquet files, run as DuckDB SQL, with a pass/fail report.","image":{"src":"img/data-quality-checks-sm.webp","alt":"data-quality-checks screenshot","width":720,"height":450},"note":"1,784 of 1,800 planted faults caught, 0 false alarms in 220 clean runs.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/data-quality-checks/"},{"label":"Repo","href":"https://github.com/chasebuilds/data-quality-checks"}]},{"title":"business-research-tool","text":"Company names to a research sheet where every fact has a source.","image":{"src":"img/business-research-sm.webp","alt":"business-research-tool screenshot","width":720,"height":450},"note":"99.4% match precision on 300 test companies.","noteLabel":"Measured","links":[{"label":"Repo","href":"https://github.com/chasebuilds/business-research-tool"}]},{"title":"spreadsheet-diff","text":"Compare two versions of a spreadsheet, cell by cell.","image":{"src":"img/spreadsheet-diff-sm.webp","alt":"spreadsheet-diff screenshot","width":720,"height":450},"note":"2,803 of 2,803 planted edits found, 0 false flags.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/spreadsheet-diff/"},{"label":"Repo","href":"https://github.com/chasebuilds/spreadsheet-diff"}]},{"title":"product-matcher","text":"Match products between two lists by SKU, units and fuzzy names.","image":{"src":"img/product-matcher-sm.webp","alt":"product-matcher screenshot","width":720,"height":450},"note":"2,216 of 2,216 automatic matches correct.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/product-matcher/"},{"label":"Repo","href":"https://github.com/chasebuilds/product-matcher"}]},{"title":"excel-to-sql","text":"Load CSV and Excel into SQL with type inference and a load report.","image":{"src":"img/excel-to-sql-sm.webp","alt":"excel-to-sql screenshot","width":720,"height":450},"note":"2,000 of 2,000 columns typed correctly.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/excel-to-sql/"},{"label":"Repo","href":"https://github.com/chasebuilds/excel-to-sql"}]},{"title":"json-to-tables","text":"Nested JSON to tidy related tables in Excel, CSV or SQLite.","image":{"src":"img/json-to-tables-sm.webp","alt":"json-to-tables screenshot","width":720,"height":450},"note":"426,604 of 426,604 values placed exactly once.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/json-to-tables/"},{"label":"Repo","href":"https://github.com/chasebuilds/json-to-tables"}]},{"title":"lead-list-qa","text":"Offline quality checks for B2B contact lists.","image":{"src":"img/lead-list-qa-sm.webp","alt":"lead-list-qa screenshot","width":720,"height":450},"note":"1,531 of 1,531 planted faults caught.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/lead-list-qa/"},{"label":"Repo","href":"https://github.com/chasebuilds/lead-list-qa"}]},{"title":"excel-formula-auditor","text":"Scan Excel workbooks for formula errors, hard-coded numbers and broken links.","image":{"src":"img/excel-formula-auditor-sm.webp","alt":"excel-formula-auditor screenshot","width":720,"height":450},"note":"All 6 planted issue types caught, 0 false flags.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/excel-formula-auditor/"},{"label":"Repo","href":"https://github.com/chasebuilds/excel-formula-auditor"}]},{"title":"transaction-categorizer","text":"Categorize bank transactions with editable rules and a monthly summary.","image":{"src":"img/transaction-categorizer-sm.webp","alt":"transaction-categorizer screenshot","width":720,"height":450},"note":"5,100 of 5,100 seeded transactions categorized.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/transaction-categorizer/"},{"label":"Repo","href":"https://github.com/chasebuilds/transaction-categorizer"}]},{"title":"csv-combine-split","text":"Combine a folder of files with aligned columns, or split a big file.","image":{"src":"img/csv-combine-split-sm.webp","alt":"csv-combine-split screenshot","width":720,"height":450},"note":"100,000 of 100,000 rows out, columns aligned.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/csv-combine-split/"},{"label":"Repo","href":"https://github.com/chasebuilds/csv-combine-split"}]}]},{"id":"realestate","title":"Real estate","subtitle":"11 projects","cover":{"color":"#f1c67c","pattern":"lines"},"pages":[{"title":"comparable-sales-grid","text":"Sales comparison grid: finds comps, adjusts each line with rates measured from the sales file, and reconciles a value range.","image":{"src":"img/comparable-sales-grid-sm.webp","alt":"comparable-sales-grid screenshot","width":720,"height":450},"note":"Within 5% of true value on 93.0% of 200 synthetic test homes.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/comparable-sales-grid/"},{"label":"Repo","href":"https://github.com/chasebuilds/comparable-sales-grid"}]},{"title":"home-value-model","text":"Automated valuation model tested on later sales, with a confidence score that says when not to trust an estimate.","image":{"src":"img/home-value-model-sm.webp","alt":"home-value-model screenshot","width":720,"height":450},"note":"6.0% median error, 72.4% within 10%, on 718 later Ames, Iowa sales.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/home-value-model/"},{"label":"Repo","href":"https://github.com/chasebuilds/home-value-model"}]},{"title":"listing-kit","text":"One YAML file to a fast listing website and a my-listings page (gallery, map, open house calendar, payment estimate, print flyer), plus a fair-housing wording checker.","image":{"src":"img/listing-kit-sm.webp","alt":"listing-kit screenshot","width":720,"height":450},"note":"Checker precision 95.2% on 143 held-out sentences; Lighthouse 100 on every demo page.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/listing-kit/"},{"label":"Repo","href":"https://github.com/chasebuilds/listing-kit"}]},{"title":"seller-net-sheet-cma","text":"Seller net sheet and buyer cash to close with three price scenarios and proration formulas shown, plus a CMA listing presentation from a comps file.","image":{"src":"img/seller-net-sheet-cma-sm.webp","alt":"seller-net-sheet-cma screenshot","width":720,"height":450},"note":"20,000 of 20,000 prorations match a reference to the cent.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/seller-net-sheet-cma/"},{"label":"Repo","href":"https://github.com/chasebuilds/seller-net-sheet-cma"}]},{"title":"showing-route-planner","text":"Orders a day of showings to fit every listing window with the least driving; offline phone app with CSV import, buyer itinerary and calendar file.","image":{"src":"img/showing-route-planner-sm.webp","alt":"showing-route-planner screenshot","width":720,"height":450},"note":"Exact best route on 120 of 120 tuned and 300 of 300 new test days.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/showing-route-planner/"},{"label":"Repo","href":"https://github.com/chasebuilds/showing-route-planner"}]},{"title":"housing-market-trends","text":"Market-conditions dashboard: monthly metrics by market and price band, and a time-adjustment rate with a 95% band.","image":{"src":"img/housing-market-trends-sm.webp","alt":"housing-market-trends screenshot","width":720,"height":450},"note":"1.55 point mean error on the yearly price change over 196 synthetic market windows.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/housing-market-trends/"},{"label":"Repo","href":"https://github.com/chasebuilds/housing-market-trends"}]},{"title":"assessment-ratio-study","text":"IAAO-style sales ratio study of a tax roll: COD, PRD, PRB and sales-chasing checks with a PASS, REVIEW or FAIL report.","image":{"src":"img/assessment-ratio-study-sm.webp","alt":"assessment-ratio-study screenshot","width":720,"height":450},"note":"Regressivity, under-assessment and sales chasing caught in 30 of 30 seeded counties.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/assessment-ratio-study/"},{"label":"Repo","href":"https://github.com/chasebuilds/assessment-ratio-study"}]},{"title":"listing-data-normalizer","text":"Messy MLS, assessor and comps exports to one table in RESO field names, duplicates merged, price history kept.","image":{"src":"img/listing-data-normalizer-sm.webp","alt":"listing-data-normalizer screenshot","width":720,"height":450},"note":"159,352 of 159,352 fields exact, 98.8% of duplicate pairs found.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/listing-data-normalizer/"},{"label":"Repo","href":"https://github.com/chasebuilds/listing-data-normalizer"}]},{"title":"income-approach-valuation","text":"Income approach for rentals and small commercial: rent roll to NOI, direct cap, band of investment and DCF, reconciled.","image":{"src":"img/income-approach-valuation-sm.webp","alt":"income-approach-valuation screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/income-approach-valuation/"},{"label":"Repo","href":"https://github.com/chasebuilds/income-approach-valuation"}]},{"title":"cost-approach-calculator","text":"Cost approach calculator: replacement cost new, depreciation and land value to an indicated value, every step shown.","image":{"src":"img/cost-approach-calculator-sm.webp","alt":"cost-approach-calculator screenshot","width":720,"height":450},"note":"25,920 swept cases, 0 invariant violations.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/cost-approach-calculator/"},{"label":"Repo","href":"https://github.com/chasebuilds/cost-approach-calculator"}]},{"title":"valuation-report-builder","text":"One YAML or JSON file to a clean property valuation summary in HTML and PDF, with the math checked first.","image":{"src":"img/valuation-report-builder-sm.webp","alt":"valuation-report-builder screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/valuation-report-builder/"},{"label":"Repo","href":"https://github.com/chasebuilds/valuation-report-builder"}]}]},{"id":"maps","title":"Maps, 3D and land","subtitle":"1 project","cover":{"color":"#9ccfb2","pattern":"dots"},"pages":[{"title":"land-feasibility-3d","text":"First-pass land study in the browser: USGS LiDAR terrain in 3D, slope classes, lots and pads, cut and fill, flood and stream checks, four-exit pro forma.","image":{"src":"img/land-feasibility-3d-sm.webp","alt":"land-feasibility-3d screenshot","width":720,"height":450},"note":"Pad cut volumes within 3.9% on synthetic terrain; turned lot grid fits 1,560 vs 1,275 lots on 100 ridges.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/land-feasibility-3d/"},{"label":"Repo","href":"https://github.com/chasebuilds/land-feasibility-3d"}]}]},{"id":"web","title":"Websites and design","subtitle":"2 projects","cover":{"color":"#efa6c6","pattern":"plain"},"pages":[{"title":"local-business-site","text":"One YAML file to a fast, mobile-first one-page website for a local business, in three themes.","image":{"src":"img/local-business-site-sm.webp","alt":"local-business-site screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/local-business-site/"},{"label":"Repo","href":"https://github.com/chasebuilds/local-business-site"}]},{"title":"notebook-shelf","text":"A shelf of notebooks that open in 3D and flip through their pages by drag, swipe or arrow keys, from a JSON list. Plain JS and CSS, no dependencies.","image":{"src":"img/notebook-shelf-sm.webp","alt":"notebook-shelf screenshot","width":720,"height":450},"note":"11,596 bytes gzipped; 665 fps scrubbing with the CPU slowed 4x.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/notebook-shelf/"},{"label":"Repo","href":"https://github.com/chasebuilds/notebook-shelf"}]}]},{"id":"graphics","title":"Graphics","subtitle":"12 projects","cover":{"color":"#c5a4e2","pattern":"stripe"},"pages":[{"title":"motion-design-gallery","text":"Eleven copy-paste web animations in plain HTML, CSS and JavaScript, safe for visitors who turn motion off.","image":{"src":"img/motion-design-gallery-sm.webp","alt":"motion-design-gallery screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/motion-design-gallery/"},{"label":"Repo","href":"https://github.com/chasebuilds/motion-design-gallery"}]},{"title":"r3f-showcase","text":"Four interactive 3D website pieces in React Three Fiber: product configurator, scroll-driven hero, gallery wall and a shader planet.","image":{"src":"img/r3f-showcase-sm.webp","alt":"r3f-showcase screenshot","width":720,"height":450},"note":"Lighthouse mobile score 100 on the overview, 76 to 90 on the 3D pages.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/r3f-showcase/"},{"label":"Repo","href":"https://github.com/chasebuilds/r3f-showcase"}]},{"title":"liquid-logo-studio","text":"Any SVG or PNG logo to animated liquid chrome, gold or holographic metal, saved as PNG or WebM or embedded with one script.","image":{"src":"img/liquid-logo-studio-sm.webp","alt":"liquid-logo-studio screenshot","width":720,"height":450},"note":"Embed script is 8,000 bytes gzipped.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/liquid-logo-studio/"},{"label":"Repo","href":"https://github.com/chasebuilds/liquid-logo-studio"}]},{"title":"cursor-fluid","text":"A dependency-free WebGL2 fluid background that follows the cursor, keeps hero text readable and scales quality to hold frame rate on phones.","image":{"src":"img/cursor-fluid-sm.webp","alt":"cursor-fluid screenshot","width":720,"height":450},"note":"6,984 bytes gzipped, no dependencies.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/cursor-fluid/"},{"label":"Repo","href":"https://github.com/chasebuilds/cursor-fluid"}]},{"title":"dither-pond","text":"A three.js pond scene through a Bayer and blue-noise dither pass: pick and mix a boat, ducks, heron, deer, cyclist, bats or fireflies, set wind and chop, and slide from dawn to night.","image":{"src":"img/dither-pond-sm.webp","alt":"dither-pond screenshot","width":720,"height":450},"note":"38 fps with no GPU at all (software rendering, 1280 x 720).","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/dither-pond/"},{"label":"Repo","href":"https://github.com/chasebuilds/dither-pond"}]},{"title":"window-hero","text":"A landing-page hero that turns the screen into a window: a 3D room that shifts as you move your head, tracked on your own device, with mouse, tilt and reduced-motion fallbacks.","image":{"src":"img/window-hero-sm.webp","alt":"window-hero screenshot","width":720,"height":450},"note":"Face tracker downloads only after opt-in; 15.7 KB of its own code on page load.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/window-hero/"},{"label":"Repo","href":"https://github.com/chasebuilds/window-hero"}]},{"title":"ux-motion-principles","text":"20 UX and animation principles (easing, anticipation, Fitts's and Hick's laws and more) as live before and afters you can replay, with the CSS to copy.","image":{"src":"img/ux-motion-principles-sm.webp","alt":"ux-motion-principles screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/ux-motion-principles/"},{"label":"Repo","href":"https://github.com/chasebuilds/ux-motion-principles"}]},{"title":"psychology-principles","text":"20 psychology principles behind apps and websites (variable reward, anchoring, social proof and more), each with a live example you can tap and a line on how to use it honestly.","image":{"src":"img/psychology-principles-sm.webp","alt":"psychology-principles screenshot","width":720,"height":450},"note":"20 of 20 principles ship with a working demo, checked on every push.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/psychology-principles/"},{"label":"Repo","href":"https://github.com/chasebuilds/psychology-principles"}]},{"title":"webgpu-hero-effects","text":"Six live WebGPU hero backgrounds (aurora, liquid glass, embers, prism and the live backdrop on this site) with a one-line loader, touch support and a still fallback.","image":{"src":"img/webgpu-hero-effects-sm.webp","alt":"webgpu-hero-effects screenshot","width":720,"height":450},"note":"6 of 6 shaders checked on every push; draws only while on screen.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/webgpu-hero-effects/"},{"label":"Repo","href":"https://github.com/chasebuilds/webgpu-hero-effects"}]},{"title":"rail-store","text":"A clothing drop shop on a hanging rail: pieces sway and swing, open with sizes and stock, then reserve through a bag drawer. Drawn garments, works by touch.","image":{"src":"img/rail-store-sm.webp","alt":"rail-store screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/rail-store/"},{"label":"Repo","href":"https://github.com/chasebuilds/rail-store"}]},{"title":"pixelfx","text":"Our fork of Patch's pixelfx: 244 pixel art effects made from code, for browser games and playful sites, with a live gallery.","image":{"src":"img/pixelfx-sm.webp","alt":"pixelfx screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/pixelfx/"},{"label":"Repo","href":"https://github.com/chasebuilds/pixelfx"}]},{"title":"webgpu-agent-kit","text":"Helps AI coding agents write working WebGPU code: ten live examples, a line-numbered WGSL checker, a CLI and an MCP server.","image":{"src":"img/webgpu-agent-kit-sm.webp","alt":"webgpu-agent-kit screenshot","width":720,"height":450},"note":"10 of 10 examples render with no validation errors.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/webgpu-agent-kit/"},{"label":"Repo","href":"https://github.com/chasebuilds/webgpu-agent-kit"}]}]},{"id":"apps","title":"Apps and dashboards","subtitle":"6 projects","cover":{"color":"#a3d4de","pattern":"dots"},"pages":[{"title":"ops-map-dashboard","text":"Live dispatch dashboard for a local service business: jobs on a real Pikeville street map, crews driving the roads, revenue and on-time rate.","image":{"src":"img/ops-map-dashboard-sm.webp","alt":"ops-map-dashboard screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/ops-map-dashboard/"},{"label":"Repo","href":"https://github.com/chasebuilds/ops-map-dashboard"}]},{"title":"react-analytics-dashboard","text":"Sales and operations dashboard in React and TypeScript: key figures, trend charts, filters and CSV export.","image":{"src":"img/react-analytics-dashboard-sm.webp","alt":"react-analytics-dashboard screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/react-analytics-dashboard/"},{"label":"Repo","href":"https://github.com/chasebuilds/react-analytics-dashboard"}]},{"title":"pc-build-planner","text":"Pick a budget and use case, get a PC parts list where every part fits, with the reason for each pick.","image":{"src":"img/pc-build-planner-sm.webp","alt":"pc-build-planner screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/pc-build-planner/"},{"label":"Repo","href":"https://github.com/chasebuilds/pc-build-planner"}]},{"title":"field-service-pwa","text":"Phone app for trades crews: job tickets, checklists, photos, parts, time, customer signature and invoice. Works offline.","image":{"src":"img/field-service-pwa-sm.webp","alt":"field-service-pwa screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/field-service-pwa/"},{"label":"Repo","href":"https://github.com/chasebuilds/field-service-pwa"}]},{"title":"table-export-extension","text":"Chrome and Edge extension that exports any table on a web page to CSV or Excel. No data leaves the browser.","image":{"src":"img/table-export-extension-sm.webp","alt":"table-export-extension screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/table-export-extension/"},{"label":"Repo","href":"https://github.com/chasebuilds/table-export-extension"}]},{"title":"automated-reporting-system","text":"Raw weekly exports to a finished Excel report and HTML dashboard.","image":{"src":"img/automated-reporting-sm.webp","alt":"automated-reporting-system screenshot","width":720,"height":450},"note":"876 of 876 KPI values exact, 17 of 18 planted faults caught.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/automated-reporting-system/"},{"label":"Repo","href":"https://github.com/chasebuilds/automated-reporting-system"}]}]},{"id":"api","title":"APIs and automation","subtitle":"3 projects","cover":{"color":"#d8c19c","pattern":"grid"},"pages":[{"title":"appointment-booking-api","text":"Booking backend for a small business: staff hours, time off, no double-booking, time-zone-correct slots.","image":{"src":"img/appointment-booking-api-sm.webp","alt":"appointment-booking-api screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/appointment-booking-api/"},{"label":"Repo","href":"https://github.com/chasebuilds/appointment-booking-api"}]},{"title":"sheets-automations","text":"Five Google Sheets automations: form cleanup, summary emails, invoice PDFs, overdue reminders, low-stock alerts.","image":{"src":"img/sheets-automations-sm.webp","alt":"sheets-automations screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/sheets-automations/"},{"label":"Repo","href":"https://github.com/chasebuilds/sheets-automations"}]},{"title":"web-data-extractor","text":"Public catalog pages to a checked spreadsheet, only where robots.txt allows.","image":{"src":"img/web-data-extractor-sm.webp","alt":"web-data-extractor screenshot","width":720,"height":450},"note":"360 of 360 field values correct on the test site.","noteLabel":"Measured","links":[{"label":"Repo","href":"https://github.com/chasebuilds/web-data-extractor"}]}]},{"id":"security","title":"Security checkups","subtitle":"3 projects","cover":{"color":"#e8a39d","pattern":"stripe"},"pages":[{"title":"site-security-check","text":"A passive checkup of your own website, written up in plain English with a grade and fixes in order.","image":{"src":"img/site-security-check-sm.webp","alt":"site-security-check screenshot","width":720,"height":450},"links":[{"label":"Live demo","href":"https://chasebuilds.github.io/site-security-check/"},{"label":"Repo","href":"https://github.com/chasebuilds/site-security-check"}]},{"title":"pii-redactor","text":"Finds and masks names, emails, phones, SSNs, card numbers, addresses and birth dates in CSV, Excel, text and PDF files, with a review sheet. Runs offline.","image":{"src":"img/pii-redactor-sm.webp","alt":"pii-redactor screenshot","width":720,"height":450},"note":"98.7% precision, 82.0% recall on 11,350 planted values; every targeted format found.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/pii-redactor/"},{"label":"Repo","href":"https://github.com/chasebuilds/pii-redactor"}]},{"title":"app-security-library","text":"20 real attacks on web apps (JWT confusion, RLS views, prototype pollution and more): the public incident, how to tell if it applies, the fix with code, and a prompt to check your own app.","image":{"src":"img/app-security-library-sm.webp","alt":"app-security-library screenshot","width":720,"height":450},"note":"20 of 20 entries cite a public source, checked on every push.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/app-security-library/"},{"label":"Repo","href":"https://github.com/chasebuilds/app-security-library"}]}]},{"id":"ai","title":"AI with local models","subtitle":"3 projects","cover":{"color":"#b5c37b","pattern":"lines"},"pages":[{"title":"pdf-qa-local","text":"Ask questions about a folder of PDFs and get answers that cite the file and page. Runs on your own computer, so documents stay private.","image":{"src":"img/pdf-qa-local-sm.webp","alt":"pdf-qa-local screenshot","width":720,"height":450},"note":"Right page cited on 29 of 30 test questions, 12 of 12 unanswerable questions refused, in the browser too.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/pdf-qa-local/"},{"label":"Repo","href":"https://github.com/chasebuilds/pdf-qa-local"}]},{"title":"ask-your-spreadsheet","text":"Search a CSV or Excel sheet in plain English, like \"customers in Pikeville who owe over $500\", with a small AI model that runs in your browser. The file is never uploaded.","image":{"src":"img/ask-your-spreadsheet-sm.webp","alt":"ask-your-spreadsheet screenshot","width":720,"height":450},"note":"Right rows in the top 5 on 87.1% of 45 labeled questions (keyword search alone: 43.0%).","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/ask-your-spreadsheet/"},{"label":"Repo","href":"https://github.com/chasebuilds/ask-your-spreadsheet"}]},{"title":"receipt-reader-ai","text":"Reads receipt and invoice photos in your browser and fills a spreadsheet: vendor, date, total, tax and category, with CSV and Excel export. Nothing is uploaded.","image":{"src":"img/receipt-reader-ai-sm.webp","alt":"receipt-reader-ai screenshot","width":720,"height":450},"note":"Total within 1 cent on 60 of 60 held-out receipts; all five fields right on 58 of 60.","noteLabel":"Measured","links":[{"label":"Live demo","href":"https://chasebuilds.github.io/receipt-reader-ai/"},{"label":"Repo","href":"https://github.com/chasebuilds/receipt-reader-ai"}]}]}]}</script>
-      <details class="all" id="all-projects" open>
-        <summary>All 57 projects as a list</summary>
-        <h3 class="group" id="g-data">Data cleanup and PDFs</h3>
-        <p class="group-sub">Messy spreadsheets, PDFs and customer lists turned into clean files, with every change logged.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/pdf-to-excel">pdf-to-excel</a> Invoice PDFs to one Excel workbook, with a confidence score on every field. <span class="res">Measured: 3,600 of 3,600 fields correct on 400 invoices in 10 layouts.</span> <a href="https://chasebuilds.github.io/pdf-to-excel/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/excel-cleaner-pro">excel-cleaner-pro</a> Cleans messy CSV and Excel files and logs every change on an audit sheet. <span class="res">Measured: 5,615 of 5,627 fixable errors fixed, 611 of 611 unsafe values flagged.</span> <a href="https://chasebuilds.github.io/excel-cleaner-pro/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/data-merger">data-merger</a> Merges customer lists with different columns into one record per customer. <span class="res">Measured: 28,512 rows from 5 files with 0 false merges.</span> <a href="https://chasebuilds.github.io/data-merger/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/small-business-county-study">small-business-county-study</a> Small-business conditions in 31 Eastern Kentucky counties from free Census files, with charts and a written report rebuilt from one command. <a href="https://chasebuilds.github.io/small-business-county-study/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/pdf-table-extractor">pdf-table-extractor</a> Tables from digital PDFs to clean Excel and CSV, stitched across pages, with a totals check on every table. <span class="res">Measured: 38,528 of 38,968 cells exact, 240 of 240 tables found.</span> <a href="https://chasebuilds.github.io/pdf-table-extractor/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/address-normalizer">address-normalizer</a> Messy US mailing addresses to standardized, split fields, with duplicates grouped. <span class="res">Measured: 99.5% of cleaned rows fully right, 100% duplicate precision.</span> <a href="https://chasebuilds.github.io/address-normalizer/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/data-quality-checks">data-quality-checks</a> Declarative checks for CSV, Excel and Parquet files, run as DuckDB SQL, with a pass/fail report. <span class="res">Measured: 1,784 of 1,800 planted faults caught, 0 false alarms in 220 clean runs.</span> <a href="https://chasebuilds.github.io/data-quality-checks/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/business-research-tool">business-research-tool</a> Company names to a research sheet where every fact has a source. <span class="res">Measured: 99.4% match precision on 300 test companies.</span></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/spreadsheet-diff">spreadsheet-diff</a> Compare two versions of a spreadsheet, cell by cell. <span class="res">Measured: 2,803 of 2,803 planted edits found, 0 false flags.</span> <a href="https://chasebuilds.github.io/spreadsheet-diff/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/product-matcher">product-matcher</a> Match products between two lists by SKU, units and fuzzy names. <span class="res">Measured: 2,216 of 2,216 automatic matches correct.</span> <a href="https://chasebuilds.github.io/product-matcher/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/excel-to-sql">excel-to-sql</a> Load CSV and Excel into SQL with type inference and a load report. <span class="res">Measured: 2,000 of 2,000 columns typed correctly.</span> <a href="https://chasebuilds.github.io/excel-to-sql/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/json-to-tables">json-to-tables</a> Nested JSON to tidy related tables in Excel, CSV or SQLite. <span class="res">Measured: 426,604 of 426,604 values placed exactly once.</span> <a href="https://chasebuilds.github.io/json-to-tables/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/lead-list-qa">lead-list-qa</a> Offline quality checks for B2B contact lists. <span class="res">Measured: 1,531 of 1,531 planted faults caught.</span> <a href="https://chasebuilds.github.io/lead-list-qa/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/excel-formula-auditor">excel-formula-auditor</a> Scan Excel workbooks for formula errors, hard-coded numbers and broken links. <span class="res">Measured: All 6 planted issue types caught, 0 false flags.</span> <a href="https://chasebuilds.github.io/excel-formula-auditor/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/transaction-categorizer">transaction-categorizer</a> Categorize bank transactions with editable rules and a monthly summary. <span class="res">Measured: 5,100 of 5,100 seeded transactions categorized.</span> <a href="https://chasebuilds.github.io/transaction-categorizer/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/csv-combine-split">csv-combine-split</a> Combine a folder of files with aligned columns, or split a big file. <span class="res">Measured: 100,000 of 100,000 rows out, columns aligned.</span> <a href="https://chasebuilds.github.io/csv-combine-split/">Live demo</a></li>
-        </ul>
-        <h3 class="group" id="g-realestate">Real estate</h3>
-        <p class="group-sub">Tools for agents, appraisers and assessors: listing pages, net sheets and CMAs, showing routes, comps, value models and ratio studies. Analysis tools, not appraisals; a USPAP appraisal needs a licensed or certified appraiser.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/comparable-sales-grid">comparable-sales-grid</a> Sales comparison grid: finds comps, adjusts each line with rates measured from the sales file, and reconciles a value range. <span class="res">Measured: Within 5% of true value on 93.0% of 200 synthetic test homes.</span> <a href="https://chasebuilds.github.io/comparable-sales-grid/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/home-value-model">home-value-model</a> Automated valuation model tested on later sales, with a confidence score that says when not to trust an estimate. <span class="res">Measured: 6.0% median error, 72.4% within 10%, on 718 later Ames, Iowa sales.</span> <a href="https://chasebuilds.github.io/home-value-model/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/listing-kit">listing-kit</a> One YAML file to a fast listing website and a my-listings page (gallery, map, open house calendar, payment estimate, print flyer), plus a fair-housing wording checker. <span class="res">Measured: Checker precision 95.2% on 143 held-out sentences; Lighthouse 100 on every demo page.</span> <a href="https://chasebuilds.github.io/listing-kit/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/seller-net-sheet-cma">seller-net-sheet-cma</a> Seller net sheet and buyer cash to close with three price scenarios and proration formulas shown, plus a CMA listing presentation from a comps file. <span class="res">Measured: 20,000 of 20,000 prorations match a reference to the cent.</span> <a href="https://chasebuilds.github.io/seller-net-sheet-cma/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/showing-route-planner">showing-route-planner</a> Orders a day of showings to fit every listing window with the least driving; offline phone app with CSV import, buyer itinerary and calendar file. <span class="res">Measured: Exact best route on 120 of 120 tuned and 300 of 300 new test days.</span> <a href="https://chasebuilds.github.io/showing-route-planner/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/housing-market-trends">housing-market-trends</a> Market-conditions dashboard: monthly metrics by market and price band, and a time-adjustment rate with a 95% band. <span class="res">Measured: 1.55 point mean error on the yearly price change over 196 synthetic market windows.</span> <a href="https://chasebuilds.github.io/housing-market-trends/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/assessment-ratio-study">assessment-ratio-study</a> IAAO-style sales ratio study of a tax roll: COD, PRD, PRB and sales-chasing checks with a PASS, REVIEW or FAIL report. <span class="res">Measured: Regressivity, under-assessment and sales chasing caught in 30 of 30 seeded counties.</span> <a href="https://chasebuilds.github.io/assessment-ratio-study/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/listing-data-normalizer">listing-data-normalizer</a> Messy MLS, assessor and comps exports to one table in RESO field names, duplicates merged, price history kept. <span class="res">Measured: 159,352 of 159,352 fields exact, 98.8% of duplicate pairs found.</span> <a href="https://chasebuilds.github.io/listing-data-normalizer/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/income-approach-valuation">income-approach-valuation</a> Income approach for rentals and small commercial: rent roll to NOI, direct cap, band of investment and DCF, reconciled. <a href="https://chasebuilds.github.io/income-approach-valuation/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/cost-approach-calculator">cost-approach-calculator</a> Cost approach calculator: replacement cost new, depreciation and land value to an indicated value, every step shown. <span class="res">Measured: 25,920 swept cases, 0 invariant violations.</span> <a href="https://chasebuilds.github.io/cost-approach-calculator/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/valuation-report-builder">valuation-report-builder</a> One YAML or JSON file to a clean property valuation summary in HTML and PDF, with the math checked first. <a href="https://chasebuilds.github.io/valuation-report-builder/">Live demo</a></li>
-        </ul>
-        <h3 class="group" id="g-maps">Maps, 3D and land</h3>
-        <p class="group-sub">Public LiDAR, flood and stream data turned into 3D maps and first-pass land studies in the browser.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/land-feasibility-3d">land-feasibility-3d</a> First-pass land study in the browser: USGS LiDAR terrain in 3D, slope classes, lots and pads, cut and fill, flood and stream checks, four-exit pro forma. <span class="res">Measured: Pad cut volumes within 3.9% on synthetic terrain; turned lot grid fits 1,560 vs 1,275 lots on 100 ridges.</span> <a href="https://chasebuilds.github.io/land-feasibility-3d/">Live demo</a></li>
-        </ul>
-        <h3 class="group" id="g-web">Websites and design</h3>
-        <p class="group-sub">Fast, mobile-first pages and motion that work without a framework.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/local-business-site">local-business-site</a> One YAML file to a fast, mobile-first one-page website for a local business, in three themes. <a href="https://chasebuilds.github.io/local-business-site/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/notebook-shelf">notebook-shelf</a> A shelf of notebooks that open in 3D and flip through their pages by drag, swipe or arrow keys, from a JSON list. Plain JS and CSS, no dependencies. <span class="res">Measured: 11,596 bytes gzipped; 665 fps scrubbing with the CPU slowed 4x.</span> <a href="https://chasebuilds.github.io/notebook-shelf/">Live demo</a></li>
-        </ul>
-        <h3 class="group" id="g-graphics">Graphics</h3>
-        <p class="group-sub">3D, shaders and motion for the web: three.js, React Three Fiber, WebGL2 and WebGPU.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/motion-design-gallery">motion-design-gallery</a> Eleven copy-paste web animations in plain HTML, CSS and JavaScript, safe for visitors who turn motion off. <a href="https://chasebuilds.github.io/motion-design-gallery/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/r3f-showcase">r3f-showcase</a> Four interactive 3D website pieces in React Three Fiber: product configurator, scroll-driven hero, gallery wall and a shader planet. <span class="res">Measured: Lighthouse mobile score 100 on the overview, 76 to 90 on the 3D pages.</span> <a href="https://chasebuilds.github.io/r3f-showcase/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/liquid-logo-studio">liquid-logo-studio</a> Any SVG or PNG logo to animated liquid chrome, gold or holographic metal, saved as PNG or WebM or embedded with one script. <span class="res">Measured: Embed script is 8,000 bytes gzipped.</span> <a href="https://chasebuilds.github.io/liquid-logo-studio/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/cursor-fluid">cursor-fluid</a> A dependency-free WebGL2 fluid background that follows the cursor, keeps hero text readable and scales quality to hold frame rate on phones. <span class="res">Measured: 6,984 bytes gzipped, no dependencies.</span> <a href="https://chasebuilds.github.io/cursor-fluid/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/dither-pond">dither-pond</a> A three.js pond scene through a Bayer and blue-noise dither pass: pick and mix a boat, ducks, heron, deer, cyclist, bats or fireflies, set wind and chop, and slide from dawn to night. <span class="res">Measured: 38 fps with no GPU at all (software rendering, 1280 x 720).</span> <a href="https://chasebuilds.github.io/dither-pond/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/window-hero">window-hero</a> A landing-page hero that turns the screen into a window: a 3D room that shifts as you move your head, tracked on your own device, with mouse, tilt and reduced-motion fallbacks. <span class="res">Measured: Face tracker downloads only after opt-in; 15.7 KB of its own code on page load.</span> <a href="https://chasebuilds.github.io/window-hero/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/ux-motion-principles">ux-motion-principles</a> 20 UX and animation principles (easing, anticipation, Fitts&#x27;s and Hick&#x27;s laws and more) as live before and afters you can replay, with the CSS to copy. <a href="https://chasebuilds.github.io/ux-motion-principles/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/psychology-principles">psychology-principles</a> 20 psychology principles behind apps and websites (variable reward, anchoring, social proof and more), each with a live example you can tap and a line on how to use it honestly. <span class="res">Measured: 20 of 20 principles ship with a working demo, checked on every push.</span> <a href="https://chasebuilds.github.io/psychology-principles/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/webgpu-hero-effects">webgpu-hero-effects</a> Six live WebGPU hero backgrounds (aurora, liquid glass, embers, prism and the live backdrop on this site) with a one-line loader, touch support and a still fallback. <span class="res">Measured: 6 of 6 shaders checked on every push; draws only while on screen.</span> <a href="https://chasebuilds.github.io/webgpu-hero-effects/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/rail-store">rail-store</a> A clothing drop shop on a hanging rail: pieces sway and swing, open with sizes and stock, then reserve through a bag drawer. Drawn garments, works by touch. <a href="https://chasebuilds.github.io/rail-store/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/pixelfx">pixelfx</a> Our fork of Patch&#x27;s pixelfx: 244 pixel art effects made from code, for browser games and playful sites, with a live gallery. <a href="https://chasebuilds.github.io/pixelfx/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/webgpu-agent-kit">webgpu-agent-kit</a> Helps AI coding agents write working WebGPU code: ten live examples, a line-numbered WGSL checker, a CLI and an MCP server. <span class="res">Measured: 10 of 10 examples render with no validation errors.</span> <a href="https://chasebuilds.github.io/webgpu-agent-kit/">Live demo</a></li>
-        </ul>
-        <h3 class="group" id="g-apps">Apps and dashboards</h3>
-        <p class="group-sub">Web apps, dashboards and browser tools that run on a phone or laptop.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/ops-map-dashboard">ops-map-dashboard</a> Live dispatch dashboard for a local service business: jobs on a real Pikeville street map, crews driving the roads, revenue and on-time rate. <a href="https://chasebuilds.github.io/ops-map-dashboard/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/react-analytics-dashboard">react-analytics-dashboard</a> Sales and operations dashboard in React and TypeScript: key figures, trend charts, filters and CSV export. <a href="https://chasebuilds.github.io/react-analytics-dashboard/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/pc-build-planner">pc-build-planner</a> Pick a budget and use case, get a PC parts list where every part fits, with the reason for each pick. <a href="https://chasebuilds.github.io/pc-build-planner/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/field-service-pwa">field-service-pwa</a> Phone app for trades crews: job tickets, checklists, photos, parts, time, customer signature and invoice. Works offline. <a href="https://chasebuilds.github.io/field-service-pwa/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/table-export-extension">table-export-extension</a> Chrome and Edge extension that exports any table on a web page to CSV or Excel. No data leaves the browser. <a href="https://chasebuilds.github.io/table-export-extension/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/automated-reporting-system">automated-reporting-system</a> Raw weekly exports to a finished Excel report and HTML dashboard. <span class="res">Measured: 876 of 876 KPI values exact, 17 of 18 planted faults caught.</span> <a href="https://chasebuilds.github.io/automated-reporting-system/">Live demo</a></li>
-        </ul>
-        <h3 class="group" id="g-api">APIs and automation</h3>
-        <p class="group-sub">Backends and scripts that take repeat work off your plate.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/appointment-booking-api">appointment-booking-api</a> Booking backend for a small business: staff hours, time off, no double-booking, time-zone-correct slots. <a href="https://chasebuilds.github.io/appointment-booking-api/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/sheets-automations">sheets-automations</a> Five Google Sheets automations: form cleanup, summary emails, invoice PDFs, overdue reminders, low-stock alerts. <a href="https://chasebuilds.github.io/sheets-automations/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/web-data-extractor">web-data-extractor</a> Public catalog pages to a checked spreadsheet, only where robots.txt allows. <span class="res">Measured: 360 of 360 field values correct on the test site.</span></li>
-        </ul>
-        <h3 class="group" id="g-security">Security checkups</h3>
-        <p class="group-sub">Plain-English checkups of a website&#x27;s public setup, no hacking involved.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/site-security-check">site-security-check</a> A passive checkup of your own website, written up in plain English with a grade and fixes in order. <a href="https://chasebuilds.github.io/site-security-check/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/pii-redactor">pii-redactor</a> Finds and masks names, emails, phones, SSNs, card numbers, addresses and birth dates in CSV, Excel, text and PDF files, with a review sheet. Runs offline. <span class="res">Measured: 98.7% precision, 82.0% recall on 11,350 planted values; every targeted format found.</span> <a href="https://chasebuilds.github.io/pii-redactor/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/app-security-library">app-security-library</a> 20 real attacks on web apps (JWT confusion, RLS views, prototype pollution and more): the public incident, how to tell if it applies, the fix with code, and a prompt to check your own app. <span class="res">Measured: 20 of 20 entries cite a public source, checked on every push.</span> <a href="https://chasebuilds.github.io/app-security-library/">Live demo</a></li>
-        </ul>
-        <h3 class="group" id="g-ai">AI with local models</h3>
-        <p class="group-sub">AI that runs on your own computer, so private files never leave it.</p>
-        <ul class="plain-list">
-          <li><a class="slug" href="https://github.com/chasebuilds/pdf-qa-local">pdf-qa-local</a> Ask questions about a folder of PDFs and get answers that cite the file and page. Runs on your own computer, so documents stay private. <span class="res">Measured: Right page cited on 29 of 30 test questions, 12 of 12 unanswerable questions refused, in the browser too.</span> <a href="https://chasebuilds.github.io/pdf-qa-local/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/ask-your-spreadsheet">ask-your-spreadsheet</a> Search a CSV or Excel sheet in plain English, like &quot;customers in Pikeville who owe over $500&quot;, with a small AI model that runs in your browser. The file is never uploaded. <span class="res">Measured: Right rows in the top 5 on 87.1% of 45 labeled questions (keyword search alone: 43.0%).</span> <a href="https://chasebuilds.github.io/ask-your-spreadsheet/">Live demo</a></li>
-          <li><a class="slug" href="https://github.com/chasebuilds/receipt-reader-ai">receipt-reader-ai</a> Reads receipt and invoice photos in your browser and fills a spreadsheet: vendor, date, total, tax and category, with CSV and Excel export. Nothing is uploaded. <span class="res">Measured: Total within 1 cent on 60 of 60 held-out receipts; all five fields right on 58 of 60.</span> <a href="https://chasebuilds.github.io/receipt-reader-ai/">Live demo</a></li>
-        </ul>
-      </details>
-    </section>
+    <!-- 2 reporting -->
+    <article class="glass case rv">
+      <div>
+        <span class="kicker">02 · Reporting automation</span>
+        <h3>A weekly report that refuses to publish bad numbers</h3>
+        <p>One command turns a folder of raw weekly exports into a finished Excel report and an HTML dashboard. Before anything is written, it checks row counts, reconciles totals against the source system and looks for duplicates. If any check fails, no report goes out, and the people expecting it get a short notice explaining why.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">openpyxl</span><span class="tag">data-quality gate</span><span class="tag">byte-identical reruns</span></div>
+        <div class="qa">
+          <div><b>How I tested it</b>12 weeks of seeded test data with 18 planted faults. It caught 17 from the exports alone and all 18 once the source system's own totals were supplied. There were zero false alarms on clean weeks.</div>
+          <div><b>The miss, stated plainly</b>A random 3% loss of order rows looks like a normal week. Only the control totals catch it, and the LIMITATIONS file says so.</div>
+        </div>
+        <div class="links"><a href="https://chasebuilds.github.io/automated-reporting-system/" target="_blank" rel="noopener">Live dashboard ↗</a><a href="https://github.com/chasebuilds/automated-reporting-system" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+      <div class="panel pipe" id="pipe">
+        <div class="toggle" role="tablist"><button class="on" data-mode="good" role="tab">Good week</button><button data-mode="bad" role="tab">Bad week (40 rows pasted twice)</button></div>
+        <div class="flow">
+          <div class="col" id="files">
+            <div class="file"><span>orders.csv</span><em id="ordRows">1,238</em></div>
+            <div class="file"><span>refunds.csv</span><em>107</em></div>
+            <div class="file"><span>ad_spend.xlsx</span><em>21</em></div>
+            <div class="file"><span>tickets.csv</span><em>134</em></div>
+          </div>
+          <div class="arrow"></div>
+          <div class="gate"><h5>Quality gate</h5>
+            <div class="chk" data-i="0"><i>·</i><span>schema and column types</span></div>
+            <div class="chk" data-i="1"><i>·</i><span>row counts vs source</span></div>
+            <div class="chk" data-i="2"><i>·</i><span>totals reconcile</span></div>
+            <div class="chk" data-i="3"><i>·</i><span>no duplicate order_id</span></div>
+          </div>
+          <div class="arrow"></div>
+          <div class="col" id="outs">
+            <div class="out">weekly_report.xlsx<br><small>KPI tiles, 4 charts, 7 sheets</small></div>
+            <div class="out">dashboard.html</div>
+            <div class="out">kpis.json</div>
+          </div>
+        </div>
+        <div class="term" id="term"></div>
+        <div class="scores">
+          <div class="score"><b>876/876</b><small>KPIs exact</small></div>
+          <div class="score"><b>18/18</b><small>faults caught, with control totals</small></div>
+          <div class="score"><b>0</b><small>false alarms</small></div>
+        </div>
+      </div>
+    </article>
 
-    <section class="stage glass" id="how">
-      <h2>How I work</h2>
-      <p class="sub">The same four rules apply to every data tool.</p>
-      <ol class="points">
-        <li class="card"><b>Audit sheet</b>Every change the tool makes is listed on an audit sheet.</li>
-        <li class="card"><b>Review sheet</b>Anything the tool is not sure about goes to a review sheet for a person to check.</li>
-        <li class="card"><b>Repeatable</b>The same input always gives the same output.</li>
-        <li class="card"><b>Measured</b>Results are measured on synthetic data, with the method and limits published in each repo (<code>BENCHMARK.md</code> and <code>LIMITATIONS.md</code>).</li>
-      </ol>
-    </section>
+    <!-- 3 avm -->
+    <article class="glass case rv">
+      <div>
+        <span class="kicker">03 · Modeling with honest evaluation</span>
+        <h3>A home-value model that tells you how far to trust each number</h3>
+        <p>I fit a readable hedonic regression and a gradient-boosted model on Ames, Iowa assessor sales. I trained on 2006 to 2008 and tested on 2009 to 2010 sales the model never saw, with no random shuffling across time. I scored it with the metrics lenders and assessors use. Every estimate comes with an 80% range, a 0 to 100 confidence score and plain-English warnings.</p>
+        <div class="tags"><span class="tag">scikit-learn</span><span class="tag">time-based split</span><span class="tag">MdAPE · PPE10 · COD</span><span class="tag">runs in the browser</span></div>
+        <div class="qa">
+          <div><b>Baseline it had to beat</b>The usual rule of thumb, neighborhood price per square foot. The model cut median error nearly in half.</div>
+          <div><b>Not an appraisal</b>It's an analysis and education tool. The repo says that up front, along with where the data comes from and why it isn't redistributed.</div>
+        </div>
+        <div class="links"><a href="https://chasebuilds.github.io/home-value-model/" target="_blank" rel="noopener">Try the demo ↗</a><a href="https://github.com/chasebuilds/home-value-model" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+      <div class="panel" id="avm">
+        <div class="vs">
+          <div class="vsrow"><h4>Median error (MdAPE) <span>lower is better</span></h4>
+            <div class="vbar"><span>My model</span><div class="tr"><div class="fl" data-w="51.7" style="background:linear-gradient(90deg,var(--teal),#3cc9b9)"></div></div><b>6.0%</b></div>
+            <div class="vbar"><span>$/sq ft rule</span><div class="tr"><div class="fl" data-w="100" style="background:rgba(28,26,43,.25)"></div></div><b>11.6%</b></div>
+          </div>
+          <div class="vsrow"><h4>Estimates within 10% of the sale price <span>higher is better</span></h4>
+            <div class="vbar"><span>My model</span><div class="tr"><div class="fl" data-w="72.4" style="background:linear-gradient(90deg,var(--violet),#a48cff)"></div></div><b>72.4%</b></div>
+            <div class="vbar"><span>$/sq ft rule</span><div class="tr"><div class="fl" data-w="43" style="background:rgba(28,26,43,.25)"></div></div><b>43.0%</b></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--ink3);margin:6px 0 16px">718 held-out sales from 2009 to 2010.</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px">One estimate, as the tool returns it</div>
+        <div class="est">
+          <div class="ring"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(28,26,43,.08)" stroke-width="10"/><circle id="ringArc" cx="55" cy="55" r="46" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#0fa89a"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs></svg><b id="ringNum">0</b><small>confidence</small></div>
+          <div class="range" id="range">
+            <div class="track"></div><div class="band"></div><div class="pin"></div>
+            <div class="big">$188,200</div>
+            <div class="lbl" style="left:30%">$172.6k</div><div class="lbl" style="left:70%">$205.3k</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
 
-    <section class="stage glass" id="local">
-      <h2>Local services in Eastern Kentucky</h2>
-      <p class="sub">For small businesses around Pikeville, Prestonsburg, Paintsville and Hazard. Every job starts with a free call, and you only pay if you are happy with the result.</p>
-      <ul class="local-offers">
-        <li class="card"><b>Websites</b>A clean one-page site with your hours, services, phone and map. Free mockup first.</li>
-        <li class="card new"><b>3D window hero for your homepage</b>The page moves as visitors move. Camera is optional and runs on their device only; nothing is recorded or sent. An add-on to a website build.<br><span class="card-links"><a href="https://chasebuilds.github.io/window-hero/">See the demo</a><a href="https://calendly.com/chasebuilds-ky/30min" target="_blank" rel="noopener">Book a free call</a></span></li>
-        <li class="card"><b>Spreadsheet cleanup</b>Customer lists, invoices or inventory: duplicates removed, formats fixed, every change listed.</li>
-        <li class="card"><b>PDFs to Excel</b>Bank statements, invoices or reports turned into rows and columns, totals checked.</li>
-        <li class="card"><b>Website security checkup</b>A passive check of your own site: HTTPS, certificate, security headers, exposed files. Plain-English report.</li>
-        <li class="card"><b>Custom PC builds</b>Office, home or gaming computers: parts picked to your budget, assembled and set up.</li>
-        <li class="card"><b>Small automations</b>Weekly reports, reminder emails, Google Sheets that update themselves.</li>
-        <li class="card"><b>Website care plan</b>Hours and menu updates, small edits, and keeping your site online.</li>
-        <li class="card"><b>Office computer help</b>Tune-ups, virus cleanup, Wi-Fi and printer setup, and backups.</li>
-        <li class="card"><b>Google Business Profile</b>Correct hours, photos, services and website link on the listing people see first.</li>
-        <li class="card"><b>Email on your own domain</b>Addresses like info@yourshop.com through Google Workspace.</li>
-        <li class="card"><b>Online booking or ordering</b>Calendly or Square set up and linked from your website.</li>
-        <li class="card"><b>Review card with QR code</b>A printable card that takes happy customers straight to your Google review page.</li>
-        <li class="card"><b>Receipts to spreadsheets</b>Receipts and bank statements turned into clean rows, ready for QuickBooks.</li>
-        <li class="card"><b>Inventory sheet with alerts</b>A price or inventory spreadsheet that warns you when stock runs low.</li>
-        <li class="card"><b>Flyers, menus and logos</b>Simple, clean designs for print or social media.</li>
-      </ul>
-      <p class="cta"><span class="btns"><a class="btn primary" href="https://calendly.com/chasebuilds-ky/30min" target="_blank" rel="noopener">Book a free call</a><a class="btn" href="https://www.upwork.com/freelancers/~0107f20574d26eac0e">Message me on Upwork</a></span></p>
-    </section>
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="sh rv">
+      <div><span class="kicker">Toolbox</span><h2>The tools behind the work.</h2></div>
+      <p>Each one has a CLI, automated tests, a benchmark scored against known answers, and a LIMITATIONS file that says where it breaks.</p>
+    </div>
+    <div class="tools" id="toolGrid"></div>
+  </section>
 
-    <section class="stage glass" id="services">
-      <h2>Services</h2>
-      <p class="sub">Work I take on.</p>
-      <ul class="services">
-        <li class="card">Excel and CSV cleanup</li>
-        <li class="card">PDF to Excel</li>
-        <li class="card">File merging</li>
-        <li class="card">Weekly report automation</li>
-        <li class="card">Lists from public data (only where sites allow it)</li>
-        <li class="card">One-page business websites</li>
-        <li class="card">Dashboards and web apps</li>
-        <li class="card">Booking and job-tracking systems</li>
-        <li class="card">Google Sheets automations</li>
-        <li class="card">Website security checkups</li>
-        <li class="card">Private AI search over your PDFs</li>
-      </ul>
-    </section>
-  </main>
+  <!-- CRAFT -->
+  <section id="craft">
+    <div class="sh rv">
+      <div><span class="kicker">Front-end craft</span><h2>I can also make it look good.</h2></div>
+      <p>Data is only useful if people read it. These are pieces I built with WebGL, WebGPU and shaders. Press play to run each one live, right here.</p>
+    </div>
+    <div class="craft" id="craftGrid"></div>
+  </section>
 
-  <footer class="glass">All results are on synthetic data. Chase Builds.</footer>
+  <!-- HOW -->
+  <section>
+    <div class="sh rv"><div><span class="kicker">How I work</span><h2>Four rules on every data job.</h2></div></div>
+    <div class="how">
+      <div class="glass rv"><b>01</b><h4>Log every change</h4><p>Every row changed, merged or removed goes on an audit sheet, with the reason.</p></div>
+      <div class="glass rv"><b>02</b><h4>Don't guess silently</h4><p>Anything uncertain goes to a review sheet for a person to check.</p></div>
+      <div class="glass rv"><b>03</b><h4>Same input, same output</h4><p>Reruns are deterministic, and reports come out byte-identical.</p></div>
+      <div class="glass rv"><b>04</b><h4>Measure, then publish</h4><p>Results are scored against known answers, and the limits are written down.</p></div>
+    </div>
+  </section>
+
+  <!-- HIRE -->
+  <section id="hire">
+    <div class="hire">
+      <div class="glass rv">
+        <span class="kicker">For employers</span>
+        <h3>Junior data analyst, data quality or reporting roles</h3>
+        <p>Remote or part-time, around a full course load and college football at the University of Pikeville.</p>
+        <ul><li>Python, SQL, Excel and Google Sheets</li><li>Cleaning, validation, reporting and dashboards</li><li>I document everything and test my own work</li></ul>
+        <div class="btns"><a class="btn dark" href="resume.pdf" download="Chase-Caicedo-Resume.pdf">Download resume (PDF)</a><a class="btn light" href="https://www.linkedin.com/in/chase-caicedo-339133432" target="_blank" rel="noopener">LinkedIn</a><a class="btn light" href="https://calendly.com/chasebuilds-ky/30min" target="_blank" rel="noopener">Book a 30-min call</a></div>
+      </div>
+      <div class="glass rv">
+        <span class="kicker">For clients</span>
+        <h3>Send me the messy file</h3>
+        <p>Excel cleanup, PDF to Excel, merging many files, weekly reports. You get a fixed price and a delivery date before I start.</p>
+        <ul><li>The cleaned file, plus an audit sheet</li><li>A review sheet for anything uncertain</li><li>A summary: rows in, rows out, duplicates removed</li></ul>
+        <div class="btns"><a class="btn dark" href="https://www.upwork.com/freelancers/~0107f20574d26eac0e" target="_blank" rel="noopener">Hire on Upwork</a><a class="btn light" href="https://github.com/chasebuilds" target="_blank" rel="noopener">See the code</a></div>
+      </div>
+    </div>
+  </section>
 </div>
-<script type="module">
-// Live WebGPU backdrop from our vgpu effects pack; the CSS .room stays as the fallback.
-const fx = location.hostname === "localhost" ? "/webgpu-hero-effects/hero.js" : "https://chasebuilds.github.io/webgpu-hero-effects/hero.js";
-if (navigator.gpu && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const canvas = document.querySelector(".room-fx");
-  const dark = matchMedia("(prefers-color-scheme: dark)");
-  import(fx).then(async ({ mountHero }) => {
-    const hero = await mountHero(canvas, dark.matches ? "periwinkleNight" : "periwinkle");
-    if (!hero) return;
-    document.documentElement.classList.add("fx-on");
-    dark.addEventListener("change", (e) => hero.use(e.matches ? "periwinkleNight" : "periwinkle"));
-    addEventListener("pointermove", (e) => canvas.dispatchEvent(new PointerEvent("pointermove", { clientX: e.clientX, clientY: e.clientY })));
-  }).catch(() => {});
-}
-</script>
-<script src="notebook-shelf-1.0.0.js"></script>
+</main>
+<footer>Chase Caicedo · Chase Builds · Pikeville, KY · Built by hand in HTML, CSS and JS, no frameworks</footer>
+
 <script>
-(() => {
-  const host = document.getElementById('shelf');
-  const src = document.getElementById('shelf-data');
-  const list = document.getElementById('all-projects');
-  if (!host || !src || !window.NotebookShelf) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const showList = () => { list.open = true; list.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); };
-  window.__shelf = NotebookShelf.mount(host, JSON.parse(src.textContent), {
-    title: 'Pick a notebook',
-    unit: 'project',
-    noteLabel: 'Measured',
-    signoff: "that's this notebook. thanks for looking :)",
-    actions: [
-      { id: 'list', icon: 'list', label: 'Show every project as a list', onClick: showList },
-      { id: 'copy', icon: 'copy', label: 'Copy a link to this page', onClick: async (s) => {
-        try { await navigator.clipboard.writeText(location.href.split('#')[0]); s.toast('Link copied'); } catch (_) { s.toast('Copy blocked by the browser'); }
-      } },
-    ],
-  });
-  // The list stays open without JavaScript; with the shelf running it starts folded unless a group link was followed.
-  const sync = () => { if (location.hash.startsWith('#g-') || location.hash === '#all-projects') list.open = true; };
-  list.open = false;
-  sync();
-  addEventListener('hashchange', sync);
-})();
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
+const $ = s => document.querySelector(s);
+
+/* headline stagger */
+document.querySelectorAll('#h1 .w').forEach((w,i)=>w.style.animationDelay = (0.08*i+0.1)+'s');
+
+/* scroll progress + backdrop parallax */
+const prog = $('#prog'), blobs = document.querySelectorAll('.blob');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  prog.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`;
+}, {passive:true});
+if (!RM) addEventListener('pointermove', e => {
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  blobs.forEach((b,i) => b.style.translate = `${x*(i+1)*18}px ${y*(i+1)*14}px`);
+}, {passive:true});
+
+/* reveal + one-shot triggers */
+const once = new Map();
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('on');
+  const fn = once.get(e.target); if (fn) { once.delete(e.target); fn(); }
+  if (!once.has(e.target)) io.unobserve(e.target);
+}), {threshold:.18});
+const onSee = (el, fn) => { once.set(el, fn); io.observe(el); };
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* counters */
+function countUp(el){
+  const end = +el.dataset.count, dec = +(el.dataset.dec||0), suf = el.dataset.suffix||'', t0 = performance.now(), dur = RM?1:1600;
+  const tick = t => { const p = Math.min(1,(t-t0)/dur), v = end*(1-Math.pow(1-p,3));
+    el.textContent = v.toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec}) + suf;
+    if (p<1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+document.querySelectorAll('[data-count]').forEach(el => onSee(el, () => countUp(el)));
+document.querySelectorAll('.minis, .vs').forEach(box => onSee(box, () =>
+  box.querySelectorAll('.fl').forEach((f,i) => setTimeout(()=> f.style.width = f.dataset.w+'%', i*90))));
+
+/* ---------- hero cleaner ---------- */
+const ROWS = [
+  [' acme supply co ', '3/4/24', '(606) 555-0142', '$1,240.5'],
+  ['ACME SUPPLY CO.', '2024-03-04', '606.555.0142', '1240.50'],
+  ['Big Sandy Hardware', 'March 9 2024', '6065550198', '88'],
+  ['pike cty diner', '03-11-2024', '606 555 0110', '412.3'],
+  ['Mtn Fresh Market', '2024/03/12', '555-0177', 'n/a'],
+  ['Hatfield Auto  ', '12 Mar 2024', '+1 606-555-0133', '2,005'],
+];
+const FIX = [
+  {r:0,c:0,v:'Acme Supply Co',log:'r1 vendor: trimmed spaces, title case'},
+  {r:0,c:1,v:'2024-03-04',log:'r1 date: 3/4/24 → ISO'},
+  {r:0,c:2,v:'606-555-0142',log:'r1 phone: normalized'},
+  {r:0,c:3,v:'1240.50',log:'r1 amount: $1,240.5 → 1240.50'},
+  {dup:1,into:0,log:'r2 merged into r1: same vendor, date, phone'},
+  {r:2,c:1,v:'2024-03-09',log:'r3 date: "March 9 2024" → ISO'},
+  {r:2,c:2,v:'606-555-0198',log:'r3 phone: normalized'},
+  {r:2,c:3,v:'88.00',log:'r3 amount: 2 decimals'},
+  {r:3,c:0,v:'Pike Cty Diner',log:'r4 vendor: title case'},
+  {r:3,c:1,v:'2024-03-11',log:'r4 date: → ISO'},
+  {r:3,c:2,v:'606-555-0110',log:'r4 phone: normalized'},
+  {r:3,c:3,v:'412.30',log:'r4 amount: 2 decimals'},
+  {r:4,c:1,v:'2024-03-12',log:'r5 date: → ISO'},
+  {r:4,c:2,flag:1,log:'r5 phone: no area code → REVIEW'},
+  {r:4,c:3,flag:1,log:'r5 amount: "n/a" → REVIEW, not guessed'},
+  {r:5,c:0,v:'Hatfield Auto',log:'r6 vendor: trimmed spaces'},
+  {r:5,c:1,v:'2024-03-12',log:'r6 date: → ISO'},
+  {r:5,c:2,v:'606-555-0133',log:'r6 phone: dropped +1, normalized'},
+  {r:5,c:3,v:'2005.00',log:'r6 amount: 2,005 → 2005.00'},
+];
+const tb = $('#sheet tbody'), audit = $('#audit'), phase = $('#phase');
+const C = {in:$('#cIn'),out:$('#cOut'),fix:$('#cFix'),flag:$('#cFlag')};
+function log(txt, cls){ const d = document.createElement('div'); d.className = cls; d.textContent = '› '+txt; audit.appendChild(d); while (audit.children.length>7) audit.firstChild.remove(); }
+let rowEls = [];
+function cell(r,c){ return rowEls[r].cells[c+1]; }
+async function setCell(td, v, cls){
+  td.classList.add('scan'); await sleep(260);
+  const s = td.firstChild; if (v!=null){ s.classList.remove('flip'); void s.offsetWidth; s.classList.add('flip'); await sleep(200); s.textContent = v; }
+  td.classList.remove('scan'); td.classList.add(cls);
+}
+async function runCleaner(){
+  for(;;){
+    tb.innerHTML = ''; audit.innerHTML = ''; phase.textContent = 'messy'; phase.classList.remove('ok');
+    let fixed = 0, flagged = 0;
+    Object.values(C).forEach(e=>e.textContent='0');
+    ROWS.forEach((r,i) => { const tr = tb.insertRow(); tr.innerHTML = `<td class="rn">${i+1}</td>` + r.map(v=>`<td><span>${v.replace(/ /g,' ')}</span></td>`).join(''); });
+    rowEls = [...tb.rows];
+    C.in.textContent = ROWS.length; C.out.textContent = ROWS.length;
+    log('loaded 6 rows, 4 columns', '');
+    await sleep(1400); phase.textContent = 'cleaning…';
+    for (const f of FIX){
+      if (f.dup){
+        const tr = rowEls[f.dup];
+        for (const td of [...tr.cells].slice(1)) td.classList.add('dup');
+        log(f.log,'d'); await sleep(650);
+        tr.classList.add('gone'); C.out.textContent = ROWS.length-1; await sleep(450);
+        tr.remove(); await sleep(150);
+        continue;
+      }
+      const td = cell(f.r,f.c);
+      if (f.flag){ await setCell(td,null,'flag'); flagged++; C.flag.textContent = flagged; log(f.log,'f'); }
+      else { await setCell(td,f.v,'fixed'); fixed++; C.fix.textContent = fixed; log(f.log,'t'); }
+      await sleep(170);
+    }
+    phase.textContent = 'clean · audited'; phase.classList.add('ok');
+    log(`done: 6 in, 5 out, ${fixed} fixed, ${flagged} to review`,'t');
+    if (RM) return;
+    await sleep(4200);
+  }
+}
+runCleaner();
+
+/* ---------- employment chart ---------- */
+const EMP = {
+  'Eastern KY':[100,97.6,97.1,97.0,96.1,95.3,95.8,95.2,92.6,88.4,91.1,93.3],
+  'Kentucky':[100,101.8,103.7,106.6,108.2,109.7,110.9,112.5,112.5,109.2,112.6,115.3],
+  'United States':[100,102.0,104.4,107.0,109.3,110.9,112.9,114.7,115.7,110.7,117.1,120.6],
+};
+const COL = {'Eastern KY':'#ff6a4d','Kentucky':'#7c5cff','United States':'#0fa89a'};
+const svg = $('#empChart'), NS = 'http://www.w3.org/2000/svg';
+const X0=44, X1=560, Y0=290, Y1=18, ymin=85, ymax=125;
+const xs = i => X0 + (X1-X0)*i/11, ys = v => Y0 - (Y0-Y1)*(v-ymin)/(ymax-ymin);
+const el = (n,a,p=svg) => { const e = document.createElementNS(NS,n); for (const k in a) e.setAttribute(k,a[k]); p.appendChild(e); return e; };
+const g = el('g',{class:'grid'});
+for (let v=85; v<=125; v+=10){ el('line',{x1:X0,x2:X1,y1:ys(v),y2:ys(v)},g); const t = el('text',{x:X0-8,y:ys(v)+4,'text-anchor':'end'}); t.textContent = v; }
+el('line',{x1:X0,x2:X1,y1:ys(100),y2:ys(100),stroke:'rgba(28,26,43,.3)','stroke-dasharray':'4 4'});
+[0,2,4,6,8,10,11].forEach(i => { const t = el('text',{x:xs(i),y:Y0+20,'text-anchor':'middle'}); t.textContent = 2012+i; });
+const paths = [], ends = [];
+for (const [k,arr] of Object.entries(EMP)){
+  const d = arr.map((v,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join(' ');
+  const p = el('path',{d,class:'ln',stroke:COL[k]});
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; paths.push(p);
+  const last = arr[11], chg = (last-100).toFixed(1);
+  const t = el('text',{x:X1+10,y:ys(last)+4,class:'end',fill:COL[k],opacity:0}); t.textContent = (chg>0?'+':'')+chg+'%'; ends.push(t);
+}
+const cursor = el('line',{y1:Y1,y2:Y0,stroke:'rgba(28,26,43,.35)',opacity:0});
+const dots = Object.keys(EMP).map(k => el('circle',{r:5,fill:COL[k],stroke:'#fff','stroke-width':2,opacity:0}));
+onSee(svg, () => {
+  paths.forEach((p,i) => { p.style.transition = `stroke-dashoffset ${RM?0:2.2}s cubic-bezier(.4,.1,.2,1) ${i*0.25}s`; p.style.strokeDashoffset = 0; });
+  ends.forEach((t,i) => setTimeout(()=>{ t.style.transition='opacity .6s'; t.setAttribute('opacity',1); }, RM?0:2200+i*250));
+});
+const tip = $('#tip');
+svg.addEventListener('pointermove', e => {
+  const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * 640 / r.width;
+  const i = Math.max(0, Math.min(11, Math.round((sx - X0) / ((X1-X0)/11))));
+  cursor.setAttribute('x1',xs(i)); cursor.setAttribute('x2',xs(i)); cursor.setAttribute('opacity',1);
+  Object.keys(EMP).forEach((k,j) => { dots[j].setAttribute('cx',xs(i)); dots[j].setAttribute('cy',ys(EMP[k][i])); dots[j].setAttribute('opacity',1); });
+  tip.innerHTML = `<b>${2012+i}</b><br>` + Object.keys(EMP).map(k=>`<span style="color:${COL[k]}">●</span> ${k}: ${EMP[k][i]}`).join('<br>');
+  const px = xs(i) * r.width / 640 + svg.offsetLeft;
+  tip.style.left = Math.min(px + 14, svg.offsetLeft + r.width - 170) + 'px'; tip.style.top = (svg.offsetTop + 30) + 'px'; tip.style.opacity = 1;
+});
+svg.addEventListener('pointerleave', () => { tip.style.opacity = 0; cursor.setAttribute('opacity',0); dots.forEach(d=>d.setAttribute('opacity',0)); });
+
+/* ---------- pipeline ---------- */
+const BAD_MSG = `No report for the week of 2026-09-21: 3 data problem(s) must be fixed first.
+  orders_2026-09-21.csv: column 'amount' adds up to 65,677.91, source system says 63,611.14 (difference +2,066.77)
+  orders_2026-09-21.csv: file has 1,278 rows, source system says 1,238 (difference +40)
+  orders_2026-09-21.csv: 40 order_id values appear more than once (40 extra rows; first: FH-108377)`;
+let pipeRun = 0;
+async function runPipe(mode){
+  const id = ++pipeRun, alive = () => id === pipeRun;
+  const files = [...document.querySelectorAll('#files .file')], chks = [...document.querySelectorAll('.gate .chk')], outs = [...document.querySelectorAll('#outs .out')], term = $('#term');
+  files.forEach(f=>f.classList.remove('in')); outs.forEach(o=>o.classList.remove('in','bad')); chks.forEach(c=>{c.className='chk'; c.querySelector('i').textContent='·';});
+  term.classList.remove('show'); term.textContent='';
+  $('#ordRows').textContent = mode==='bad' ? '1,278' : '1,238';
+  await sleep(250);
+  for (const f of files){ if(!alive())return; f.classList.add('in'); await sleep(220); }
+  await sleep(300);
+  const fails = mode==='bad' ? [1,2,3] : [];
+  for (const c of chks){ if(!alive())return; await sleep(420); const bad = fails.includes(+c.dataset.i); c.classList.add('done', bad?'fail':'pass'); c.querySelector('i').textContent = bad?'✗':'✓'; }
+  await sleep(350);
+  if (mode==='good'){ for (const o of outs){ if(!alive())return; o.classList.add('in'); await sleep(200); } return; }
+  term.classList.add('show');
+  for (let i=0;i<=BAD_MSG.length;i+=3){ if(!alive())return; term.innerHTML = BAD_MSG.slice(0,i).replace(/[<&]/g,c=>c=='<'?'&lt;':'&amp;') + '<span class="caret"></span>'; await sleep(12); }
+  term.innerHTML += '\n\n<span style="color:#a9a4c6">exit 1 · no report written · notice saved for recipients</span>';
+}
+document.querySelectorAll('.toggle button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on', x===b)); runPipe(b.dataset.mode);
+});
+onSee($('#pipe'), () => runPipe('good'));
+
+/* ---------- avm ---------- */
+onSee($('#avm'), () => {
+  document.querySelectorAll('#avm .fl').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%', i*120));
+  $('#ringArc').style.strokeDashoffset = 289*(1-.91);
+  const n = $('#ringNum'); n.dataset.count = 91; countUp(n);
+  const R = $('#range'); R.querySelector('.band').style.width = '40%';
+  const pos = 30 + 40*(188.2-172.6)/(205.3-172.6);
+  R.querySelector('.pin').style.left = pos+'%'; R.querySelector('.big').style.left = pos+'%';
+});
+
+/* ---------- toolbox ---------- */
+const TOOLS = [
+  ['excel-cleaner-pro','excel-cleaner-pro','Excel Cleaner Pro','Messy CSV and Excel cleaned, with a full audit trail.'],
+  ['pdf-to-excel','pdf-to-excel','PDF to Excel','Invoice fields with a confidence score per field.'],
+  ['pdf-table-extractor','pdf-table-extractor','PDF Table Extractor','Multi-page tables stitched into clean sheets.'],
+  ['data-merger','data-merger','Data Merger','Matches the same record across mismatched files.'],
+  ['data-quality-checks','data-quality-checks','Data Quality Checks','Declarative checks run as DuckDB SQL.'],
+  ['excel-to-sql','excel-to-sql','Excel to SQL','Type inference, key detection, a load report.'],
+  ['spreadsheet-diff','spreadsheet-diff','Spreadsheet Diff','Cell-by-cell changes between two versions.'],
+  ['react-analytics-dashboard','react-analytics-dashboard','Analytics Dashboard','React and TypeScript, with filters, charts and export.'],
+];
+$('#toolGrid').innerHTML = TOOLS.map(([slug,img,t,d]) => `<a class="glass tool rv" href="https://chasebuilds.github.io/${slug}/" target="_blank" rel="noopener"><img src="img/${img}-sm.webp" alt="${t} screenshot" loading="lazy"><h4>${t}</h4><p>${d}</p></a>`).join('');
+document.querySelectorAll('.tool').forEach(t => {
+  io.observe(t);
+  if (RM) return;
+  t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+    t.style.transform = `perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`; });
+  t.addEventListener('pointerleave', () => t.style.transform = '');
+});
+
+/* ---------- craft ---------- */
+const CRAFT = [
+  ['cursor-fluid','Cursor fluid','A WebGL2 fluid simulation that follows your pointer. 7 KB gzipped, no dependencies.'],
+  ['dither-pond','Dither pond','A three.js scene through a Bayer and blue-noise dither pass, with a dawn-to-night slider.'],
+  ['liquid-logo-studio','Liquid logo studio','Turns any logo into animated liquid chrome or gold with a WebGL2 shader.'],
+  ['land-feasibility-3d','Land feasibility 3D','Real USGS LiDAR terrain in 3D, with slope classes and a cut/fill estimate.'],
+];
+$('#craftGrid').innerHTML = CRAFT.map(([slug,t,d]) => `<div class="glass piece rv"><div class="stage"><img src="img/${slug}.webp" alt="${t} screenshot" loading="lazy"><button class="play" data-slug="${slug}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Play live</button></div><h4>${t}</h4><p>${d} <a href="https://chasebuilds.github.io/${slug}/" target="_blank" rel="noopener">Open ↗</a></p></div>`).join('');
+document.querySelectorAll('.piece').forEach(p => io.observe(p));
+document.querySelectorAll('.play').forEach(b => b.onclick = () => {
+  const f = document.createElement('iframe'); f.src = `https://chasebuilds.github.io/${b.dataset.slug}/`; f.title = b.dataset.slug; f.loading = 'lazy'; f.allow = 'fullscreen';
+  f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock'); f.referrerPolicy = 'no-referrer';
+  b.parentElement.replaceChildren(f);
+});
 </script>
 </body>
 </html>
