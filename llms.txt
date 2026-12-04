@@ -15,6 +15,7 @@ How he works: every changed, merged or removed row goes on an audit sheet with t
 ## Spreadsheet and data tools
 
 - [excel-cleaner-pro](https://github.com/chasebuilds/excel-cleaner-pro): cleans messy CSV and Excel files and logs every change on an audit sheet.
+- [sheet-audit](https://github.com/chasebuilds/sheet-audit): static analyzer for Excel workbooks (own formula parser, dependency graph, 17 rules). 98.6% precision and 98.8% recall on 1,085 planted bugs in 150 held-out workbooks; 200,003 formulas checked in 21.5 s on a blind held-out corpus.
 - [pdf-to-excel](https://github.com/chasebuilds/pdf-to-excel): invoice PDFs to one Excel workbook with a confidence score on every field.
 - [data-merger](https://github.com/chasebuilds/data-merger): merges files with different columns into one record per customer.
 - [data-quality-checks](https://github.com/chasebuilds/data-quality-checks): declarative checks for CSV, Excel and Parquet, run as DuckDB SQL.
