@@ -23,6 +23,10 @@ How he works: every changed, merged or removed row goes on an audit sheet with t
 - [pdf-table-extractor](https://github.com/chasebuilds/pdf-table-extractor): tables from digital PDFs to Excel and CSV with a totals check.
 - [All projects with measured results](https://chasebuilds.github.io/services/)
 
+## Security
+
+- [detlab](https://github.com/chasebuilds/detlab): Windows detection-engineering lab. Benign ATT&CK simulations, telemetry captured without admin rights or Sysmon, a Sigma engine written from scratch; 48 of 54 attack variants detected across 23 techniques in the committed sample run. [Live report](https://chasebuilds.github.io/detlab/)
+
 ## Links
 
 - [Portfolio](https://chasebuilds.github.io/)
