@@ -26,6 +26,7 @@ How he works: every changed, merged or removed row goes on an audit sheet with t
 ## Security
 
 - [detlab](https://github.com/chasebuilds/detlab): Windows detection-engineering lab. Benign ATT&CK simulations, telemetry captured without admin rights or Sysmon, a Sigma engine written from scratch; 48 of 54 attack variants detected across 23 techniques in the committed sample run. [Live report](https://chasebuilds.github.io/detlab/)
+- [kev-radar](https://github.com/chasebuilds/kev-radar): daily ranking of known-exploited vulnerabilities to patch first, from CISA KEV, FIRST EPSS and NVD, loaded into SQLite with a documented score and data-quality checks that block a bad refresh. [Live dashboard](https://chasebuilds.github.io/kev-radar/)
 
 ## Links
 
