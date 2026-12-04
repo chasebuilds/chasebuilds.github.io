@@ -1,0 +1,31 @@
+# Chase Builds
+
+> Chase Builds is the data business of Chase Caicedo, a data analyst in Kentucky (remote). He cleans and checks messy spreadsheets, turns PDFs into Excel, merges customer lists, builds weekly reports and Google Sheets automations, and writes the Python tools behind them. Every tool is scored against known answers and logs every change it makes.
+
+Services for small businesses: Excel and CSV cleanup with an audit sheet, PDF to Excel, merging and de-duplicating lists, data-quality checks, weekly Excel reports and dashboards, Google Sheets and Apps Script automations. Hire through Upwork. Open to junior data analyst, data quality and reporting roles.
+
+How he works: every changed, merged or removed row goes on an audit sheet with the reason; anything uncertain goes to a review sheet instead of a guess; reruns are deterministic; results are measured against known answers and each repo has a LIMITATIONS file.
+
+## Case studies
+
+- [Eastern Kentucky small-business study](https://chasebuilds.github.io/small-business-county-study/): payroll jobs in 31 Eastern Kentucky counties fell 6.7% from 2012 to 2023 while Kentucky grew 15.3% and the US 20.6%. Built from 41 raw Census files; one command rebuilds every chart.
+- [Weekly report with a data-quality gate](https://chasebuilds.github.io/automated-reporting-system/): 876 of 876 KPIs exact over 12 test weeks; 18 of 18 planted faults caught with control totals, 0 false alarms.
+- [Home-value model with honest evaluation](https://chasebuilds.github.io/home-value-model/): 6.0% median error and 72.4% of estimates within 10% on 718 held-out sales, against 11.6% and 43.0% for a price-per-square-foot rule.
+
+## Spreadsheet and data tools
+
+- [excel-cleaner-pro](https://github.com/chasebuilds/excel-cleaner-pro): cleans messy CSV and Excel files and logs every change on an audit sheet.
+- [pdf-to-excel](https://github.com/chasebuilds/pdf-to-excel): invoice PDFs to one Excel workbook with a confidence score on every field.
+- [data-merger](https://github.com/chasebuilds/data-merger): merges files with different columns into one record per customer.
+- [data-quality-checks](https://github.com/chasebuilds/data-quality-checks): declarative checks for CSV, Excel and Parquet, run as DuckDB SQL.
+- [sheets-automations](https://github.com/chasebuilds/sheets-automations): Google Apps Script automations for form cleanup, summary emails, invoice PDFs and reminders.
+- [spreadsheet-diff](https://github.com/chasebuilds/spreadsheet-diff): compares two versions of a spreadsheet cell by cell.
+- [pdf-table-extractor](https://github.com/chasebuilds/pdf-table-extractor): tables from digital PDFs to Excel and CSV with a totals check.
+- [All projects with measured results](https://chasebuilds.github.io/services/)
+
+## Links
+
+- [Portfolio](https://chasebuilds.github.io/)
+- [GitHub](https://github.com/chasebuilds)
+- [LinkedIn](https://www.linkedin.com/in/chase-caicedo-339133432)
+- [Upwork](https://www.upwork.com/freelancers/~0107f20574d26eac0e)
