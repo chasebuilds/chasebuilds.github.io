@@ -391,7 +391,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--ink3);font-size:13px}
       <div class="glass stat rv"><b data-count="876" data-suffix=" / 876">0</b><span>report KPIs matching known truth, across 12 test weeks</span></div>
       <div class="glass stat rv"><b data-count="6.0" data-dec="1" data-suffix="%">0</b><span>median error valuing 718 real home sales the model never saw</span></div>
       <div class="glass stat rv"><b data-count="31">0</b><span>Kentucky counties analyzed from 41 raw Census files</span></div>
-      <div class="glass stat rv"><b data-count="62">0</b><span>original public projects on GitHub</span></div>
+      <div class="glass stat rv"><b data-count="63">0</b><span>original public projects on GitHub</span></div>
 <!-- facts:stats:end -->
     </div>
   </section>
@@ -775,15 +775,15 @@ onSee($('#avm'), () => {
 /* ---------- toolbox ---------- */
 const TOOLS = [
   ['excel-cleaner-pro','excel-cleaner-pro','Excel Cleaner Pro','Messy CSV and Excel cleaned, with a full audit trail.'],
+  ['sheet-audit','sheet-audit','Sheet Audit','Finds broken formulas cell by cell. 98.6% precision on 1,085 planted bugs.','https://github.com/chasebuilds/sheet-audit'],
   ['pdf-to-excel','pdf-to-excel','PDF to Excel','Invoice fields with a confidence score per field.'],
   ['pdf-table-extractor','pdf-table-extractor','PDF Table Extractor','Multi-page tables stitched into clean sheets.'],
   ['data-merger','data-merger','Data Merger','Matches the same record across mismatched files.'],
   ['data-quality-checks','data-quality-checks','Data Quality Checks','Declarative checks run as DuckDB SQL.'],
   ['excel-to-sql','excel-to-sql','Excel to SQL','Type inference, key detection, a load report.'],
   ['spreadsheet-diff','spreadsheet-diff','Spreadsheet Diff','Cell-by-cell changes between two versions.'],
-  ['react-analytics-dashboard','react-analytics-dashboard','Analytics Dashboard','React and TypeScript, with filters, charts and export.'],
 ];
-$('#toolGrid').innerHTML = TOOLS.map(([slug,img,t,d]) => `<a class="glass tool rv" href="https://chasebuilds.github.io/${slug}/" target="_blank" rel="noopener"><img src="img/${img}-sm.webp" alt="${t} screenshot" loading="lazy"><h4>${t}</h4><p>${d}</p></a>`).join('');
+$('#toolGrid').innerHTML = TOOLS.map(([slug,img,t,d,href]) => `<a class="glass tool rv" href="${href || `https://chasebuilds.github.io/${slug}/`}" target="_blank" rel="noopener"><img src="img/${img}-sm.webp" alt="${t} screenshot" loading="lazy"><h4>${t}</h4><p>${d}</p></a>`).join('');
 document.querySelectorAll('.tool').forEach(t => {
   io.observe(t);
   if (RM) return;
